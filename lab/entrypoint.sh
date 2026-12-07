@@ -18,6 +18,16 @@ fi
 
 if [ ! -f "${SAM_DB}" ]; then
     echo "[*] Provisioning new Samba AD forest: ${REALM} (${DOMAIN})"
+    # Debian keeps the AD DC's LDB modules outside ldb's compiled-in search
+    # path; point at them explicitly so provisioning can load samba_secrets,
+    # samba_dsdb and friends. The listing makes a missing module obvious.
+    for dir in /usr/lib/*/samba/ldb /usr/lib/samba/ldb; do
+        if [ -d "${dir}" ]; then
+            export LDB_MODULES_PATH="${dir}"
+            echo "[*] LDB_MODULES_PATH=${dir} ($(ls -1 "${dir}" | wc -l) modules)"
+            break
+        fi
+    done
     rm -f /etc/samba/smb.conf
     samba-tool domain provision \
         --realm="${REALM}" \
