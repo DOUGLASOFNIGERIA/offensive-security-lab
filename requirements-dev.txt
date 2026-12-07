@@ -1,0 +1,6 @@
+# Development / CI dependencies for running the lab and its tests.
+# The lab itself runs inside the samba-ad image; these are for the client side.
+impacket==0.12.0
+ldap3>=2.9,<3
+pyyaml>=6,<7
+pytest>=8,<9

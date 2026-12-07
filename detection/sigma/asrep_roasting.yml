@@ -1,0 +1,28 @@
+title: AS-REP Roasting - TGT Issued Without Kerberos Pre-Authentication
+id: 5f3c1a2e-8b47-4c19-9d2e-1a7b6c0d4e11
+status: experimental
+description: |
+  A Kerberos AS-REQ for an account with UF_DONT_REQUIRE_PREAUTH set produces a
+  TGT without the client proving knowledge of the password (PreAuthType 0).
+  The reply is encrypted with the account key and can be cracked offline.
+references:
+  - https://attack.mitre.org/techniques/T1558/004/
+  - https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4768
+author: offensive-security-lab
+date: 2026/01/15
+tags:
+  - attack.credential_access
+  - attack.t1558.004
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    event.code: "4768"
+    winlog.event_data.PreAuthType: "0"
+    winlog.event_data.Status: "0x0"
+  condition: selection
+falsepositives:
+  - Legacy applications or appliances that authenticate without pre-auth
+  - Kerberos clients configured for no pre-authentication against a specific account
+level: high

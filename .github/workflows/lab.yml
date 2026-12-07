@@ -1,0 +1,104 @@
+name: AD lab
+
+# Builds a disposable Samba AD DC, runs every lab against it, and commits the
+# captured evidence back to the repository on a fully green run.
+#
+# The lab is real: Kerberos, LDAP, SMB and DNS are served by Samba, and every
+# artefact in labs/*/evidence/ is produced by the tools in this repository.
+# Nothing here touches a production system.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ad-lab-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lab:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-dev.txt
+
+      - name: Install client tooling
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            nmap dnsutils ldap-utils smbclient hashcat pocl-opencl-icd
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements-dev.txt
+          python -c "import impacket, ldap3, yaml; print('client libs ready')"
+          nmap --version | head -n1
+          hashcat --version || true
+
+      - name: Offline checks (no DC required)
+        run: python -m pytest -q -m "not lab"
+
+      - name: Build and start the AD DC
+        run: |
+          docker compose -f lab/docker-compose.yml up -d --build
+          bash lab/wait-for-dc.sh
+          # Kerberos needs the SPN host to resolve to the published DC.
+          echo "127.0.0.1 dc01.lab.local dc01" | sudo tee -a /etc/hosts
+          getent hosts dc01.lab.local
+
+      - name: Show the provisioned domain
+        run: |
+          docker compose -f lab/docker-compose.yml exec -T dc \
+            samba-tool domain info 127.0.0.1 || true
+          docker compose -f lab/docker-compose.yml exec -T dc \
+            cat /var/lib/samba/lab-manifest.txt || true
+
+      - name: Run every lab and build the report
+        run: bash labs/run-all.sh
+
+      - name: Upload evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lab-evidence-${{ github.run_id }}
+          path: |
+            labs/*/evidence
+            reports
+          if-no-files-found: warn
+          retention-days: 30
+
+      - name: DC logs on failure
+        if: failure()
+        run: docker compose -f lab/docker-compose.yml logs --tail=250
+
+      - name: Commit evidence
+        if: success()
+        run: |
+          git config user.name "lab-bot"
+          git config user.email "lab-bot@users.noreply.github.com"
+          git add -A labs reports README.md
+          if git diff --cached --quiet; then
+            echo "No evidence changes to commit"
+            exit 0
+          fi
+          git commit -m "lab: refresh evidence from CI run ${GITHUB_RUN_ID} [skip ci]"
+          git push origin HEAD:main
+
+      - name: Stop the lab
+        if: always()
+        run: docker compose -f lab/docker-compose.yml down -v || true

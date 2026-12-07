@@ -1,0 +1,27 @@
+title: Anonymous or Unauthenticated LDAP Bind
+id: 11c3f7a2-5d84-4b6e-9a2c-0f7e4d8b1c77
+status: experimental
+description: |
+  Anonymous LDAP binds expose the RootDSE and, depending on configuration, parts
+  of the directory to unauthenticated clients. Reconnaissance (lab 01) starts
+  here. Event 2889 is logged by a Windows DC when an insecure or anonymous bind
+  is performed.
+references:
+  - https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-2889
+author: offensive-security-lab
+date: 2026/01/15
+tags:
+  - attack.discovery
+  - attack.t1087.002
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    event.code: "2889"
+    winlog.event_data.BindType: "0"
+  condition: selection
+falsepositives:
+  - Network appliances and monitoring tools that bind anonymously by design
+  - Some Linux/Unix integration tools during discovery
+level: medium

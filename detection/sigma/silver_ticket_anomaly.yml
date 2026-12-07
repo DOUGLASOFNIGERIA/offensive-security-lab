@@ -1,0 +1,38 @@
+title: Silver Ticket - Privileged Kerberos Logon to a Service Without a TGT Request
+id: 6e4c9d18-7a2b-4f03-9c5d-3b1e8f2a7c66
+status: experimental
+description: |
+  A silver ticket is forged for one service with that service's key; the KDC is
+  never contacted, so there is no 4768/4769. The surviving signal is a network
+  Kerberos logon (4624 type 3) by a highly privileged account to a service it
+  does not normally use. Pair with a 4768-absence correlation and with
+  privileged-group membership in 4672.
+references:
+  - https://attack.mitre.org/techniques/T1558/002/
+  - https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4624
+author: offensive-security-lab
+date: 2026/01/15
+tags:
+  - attack.credential_access
+  - attack.persistence
+  - attack.t1558.002
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    event.code: "4624"
+    winlog.event_data.LogonType: "3"
+    winlog.event_data.AuthenticationPackageName: "Kerberos"
+    winlog.event_data.TargetUserName: "Administrator"
+  filter_machine:
+    winlog.event_data.WorkstationName|endswith: "$"
+  filter_local:
+    winlog.event_data.IpAddress:
+      - "127.0.0.1"
+      - "-"
+  condition: selection and not filter_machine and not filter_local
+falsepositives:
+  - Authorised administrative SMB sessions from PAWs (allow-list by source subnet)
+  - Backup software authenticating as a privileged service account
+level: high

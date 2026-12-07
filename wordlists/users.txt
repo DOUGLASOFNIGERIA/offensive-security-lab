@@ -1,0 +1,28 @@
+# Account names used for the Kerberos enumeration lab.
+# Real accounts from lab/provision.py are mixed with plausible names that do
+# not exist, so the AS-REQ oracle has something to say "no" about.
+administrator
+alice.admin
+ceo
+bob.user
+j.smith
+hd.support
+svc_sql
+svc_backup
+asrep.svc
+krbtgt
+guest
+admin
+helpdesk
+finance
+sqladmin
+backup
+svc_web
+svc_mail
+john.doe
+jane.doe
+m.okafor
+t.adeyemi
+test.user
+user1
+intern

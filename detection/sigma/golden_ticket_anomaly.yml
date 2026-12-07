@@ -1,0 +1,34 @@
+title: Golden Ticket - krbtgt Service Ticket Request from a Non-DC Host
+id: 1a8b6e32-4c95-4d70-b3f1-8e2a7c0d9f55
+status: experimental
+description: |
+  A golden ticket is a forged TGT. The KDC cannot tell it was not issued, so
+  the first observable event is a 4769 for the krbtgt service (or any service)
+  from a host that is not a domain controller. Correlate with a missing 4768
+  for the same identity in the preceding window; a lone 4769 without an
+  issuance is the strongest single indicator.
+references:
+  - https://attack.mitre.org/techniques/T1558/001/
+  - https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4769
+author: offensive-security-lab
+date: 2026/01/15
+tags:
+  - attack.persistence
+  - attack.credential_access
+  - attack.t1558.001
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    event.code: "4769"
+    winlog.event_data.ServiceName: "krbtgt"
+    winlog.event_data.Status: "0x0"
+  filter_dc:
+    winlog.event_data.IpAddress:
+      - "10.0.0.10"
+      - "10.0.0.11"
+  condition: selection and not filter_dc
+falsepositives:
+  - Kerberos clients that request a krbtgt service ticket during renewal (rare, usually from a DC)
+level: critical

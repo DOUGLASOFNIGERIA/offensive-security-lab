@@ -1,0 +1,38 @@
+services:
+  dc:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: offensive-security-lab/samba-ad:latest
+    container_name: lab-dc
+    hostname: dc01
+    domainname: lab.local
+    environment:
+      REALM: LAB.LOCAL
+      DOMAIN: LAB
+      ADMIN_PASS: "Passw0rd!2026"
+    # Only DNS uses a non-standard host port (5353) so the lab never collides
+    # with a resolver that is already listening on 127.0.0.1:53.
+    ports:
+      - "127.0.0.1:5353:53/tcp"
+      - "127.0.0.1:5353:53/udp"
+      - "127.0.0.1:88:88/tcp"
+      - "127.0.0.1:88:88/udp"
+      - "127.0.0.1:135:135/tcp"
+      - "127.0.0.1:139:139/tcp"
+      - "127.0.0.1:389:389/tcp"
+      - "127.0.0.1:445:445/tcp"
+      - "127.0.0.1:464:464/tcp"
+      - "127.0.0.1:464:464/udp"
+      - "127.0.0.1:636:636/tcp"
+      - "127.0.0.1:3268:3268/tcp"
+      - "127.0.0.1:3269:3269/tcp"
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - ldbsearch -H /var/lib/samba/private/sam.ldb -b "DC=lab,DC=local" "(sAMAccountName=Administrator)" sAMAccountName | grep -q Administrator
+      interval: 5s
+      timeout: 5s
+      retries: 60
+      start_period: 10s
+    stop_grace_period: 20s

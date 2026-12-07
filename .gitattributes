@@ -1,0 +1,12 @@
+# Normalise line endings in the repository so the lab scripts run unchanged
+# on the Linux CI runner regardless of which OS committed them.
+* text=auto eol=lf
+
+*.sh   text eol=lf
+*.py   text eol=lf
+*.yml  text eol=lf
+*.yaml text eol=lf
+*.md   text eol=lf
+Makefile text eol=lf
+*.pdf  binary
+*.png  binary

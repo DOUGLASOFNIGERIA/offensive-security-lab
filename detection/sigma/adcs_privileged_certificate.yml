@@ -1,0 +1,32 @@
+title: ADCS - Certificate Issued with a Privileged Subject Alternative Name
+id: 8f5a2c61-3b7e-4d94-8c1a-6e0f9b2d4a99
+status: experimental
+description: |
+  ESC1/ESC6/ESC8 abuse results in a certificate whose subject or SAN is a
+  privileged account (for example administrator@domain) but whose requester is
+  not a CA administrator. Event 4887 records the issued certificate and its
+  request attributes.
+references:
+  - https://attack.mitre.org/techniques/T1642/
+  - https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4887
+author: offensive-security-lab
+date: 2026/01/15
+tags:
+  - attack.privilege_escalation
+  - attack.t1642
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    event.code: "4887"
+  privileged_subject:
+    winlog.event_data.RequestAttributes|contains:
+      - "administrator@"
+      - "Administrator@"
+      - "CN=Administrator"
+  condition: selection and privileged_subject
+falsepositives:
+  - Legitimate issuance to an administrator who requested the certificate in person
+  - Automated PKI tooling that embeds the requester UPN in the SAN
+level: high

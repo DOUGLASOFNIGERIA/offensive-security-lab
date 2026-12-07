@@ -1,0 +1,35 @@
+title: DCSync - Replication Rights Used by a Non-DC Principal
+id: 3c7e2d90-6a11-4f5b-b8d4-2e9f0a1c6d33
+status: experimental
+description: |
+  DCSync abuses the DRSUAPI replication interface. Domain controllers replicate
+  constantly, so the signal is the subject: a non-machine account (or a machine
+  account that is not a DC) exercising DS-Replication-Get-Changes-All. The
+  extended right GUIDs are fixed and appear in the 4662 Properties field.
+references:
+  - https://attack.mitre.org/techniques/T1003/006/
+  - https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4662
+author: offensive-security-lab
+date: 2026/01/15
+tags:
+  - attack.credential_access
+  - attack.t1003.006
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    event.code: "4662"
+    winlog.event_data.Properties|contains:
+      - "1131f6aa-9c07-11d1-f79f-00c04fc2dcd2"
+      - "1131f6ad-9c07-11d1-f79f-00c04fc2dcd2"
+      - "89e95b76-444d-4c62-991a-0facbeda640c"
+  filter_dc_machine:
+    winlog.event_data.SubjectUserName|endswith: "$"
+  filter_system:
+    winlog.event_data.SubjectDomainName: "NT AUTHORITY"
+  condition: selection and not filter_dc_machine and not filter_system
+falsepositives:
+  - Backup or identity-management products granted replication rights
+  - Azure AD Connect / Entra Connect sync account (well-known, should be allow-listed by name)
+level: critical

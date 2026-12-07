@@ -1,0 +1,24 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# --- Credentials / ticket material (never commit real ones) ---
+*.ccache
+*.kirbi
+*.pfx
+*.p12
+*.keytab
+*.kdbx
+*.ovpn
+
+# --- Lab runtime ---
+lab/.samba/
+labs/*/work/
+*.log
+
+# --- OS ---
+.DS_Store
+Thumbs.db

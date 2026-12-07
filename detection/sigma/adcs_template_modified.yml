@@ -1,0 +1,29 @@
+title: ADCS Certificate Template Security Modified
+id: 24d9b1e6-8f37-4c52-a6b0-7e3d5c9f2a88
+status: experimental
+description: |
+  ESC4 is a write primitive against a certificate template: an attacker with
+  WriteDacl/WriteProperty can turn a safe template into an ESC1 template, enrol,
+  and then restore it. Events 4899 (template updated) and 4900 (template
+  security updated) outside a change window are the signal.
+references:
+  - https://attack.mitre.org/techniques/T1642/
+  - https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4899
+author: offensive-security-lab
+date: 2026/01/15
+tags:
+  - attack.privilege_escalation
+  - attack.t1642
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    event.code:
+      - "4899"
+      - "4900"
+  condition: selection
+falsepositives:
+  - Legitimate PKI administration during a documented change window
+  - CA migration or template deployment automation
+level: high

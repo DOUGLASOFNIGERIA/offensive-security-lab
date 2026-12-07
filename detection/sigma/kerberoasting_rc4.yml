@@ -1,0 +1,33 @@
+title: Kerberoasting - RC4 Service Ticket for a User Account
+id: 9b1d4c77-2e58-4a0b-8f31-6c9d0e5a7b22
+status: experimental
+description: |
+  Any authenticated user may request a service ticket for any SPN. When the
+  ticket is RC4-encrypted and the SPN belongs to a user account (not a machine
+  account), the request matches the Kerberoasting pattern. A single request is
+  suspicious; several distinct SPNs from one principal is an active roast.
+references:
+  - https://attack.mitre.org/techniques/T1558/003/
+  - https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4769
+author: offensive-security-lab
+date: 2026/01/15
+tags:
+  - attack.credential_access
+  - attack.t1558.003
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    event.code: "4769"
+    winlog.event_data.TicketEncryptionType: "0x17"
+    winlog.event_data.TicketOptions: "0x40810000"
+  filter_machine:
+    winlog.event_data.ServiceName|endswith: "$"
+  filter_krbtgt:
+    winlog.event_data.ServiceName: "krbtgt"
+  condition: selection and not filter_machine and not filter_krbtgt
+falsepositives:
+  - Legacy services that only support RC4
+  - Applications that request RC4 explicitly for compatibility
+level: high
