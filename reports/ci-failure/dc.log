@@ -1,23 +1,53 @@
 lab-dc  | [*] Provisioning new Samba AD forest: LAB.LOCAL (LAB)
-lab-dc  | INFO 2026-12-07 11:16:47,449 pid:9 /usr/lib/python3/dist-packages/samba/provision/__init__.py #2113: Looking up IPv4 addresses
-lab-dc  | INFO 2026-12-07 11:16:47,449 pid:9 /usr/lib/python3/dist-packages/samba/provision/__init__.py #2130: Looking up IPv6 addresses
-lab-dc  | WARNING 2026-12-07 11:16:47,449 pid:9 /usr/lib/python3/dist-packages/samba/provision/__init__.py #2137: No IPv6 address will be assigned
-lab-dc  | INFO 2026-12-07 11:16:47,551 pid:9 /usr/lib/python3/dist-packages/samba/provision/__init__.py #2279: Setting up share.ldb
-lab-dc  | INFO 2026-12-07 11:16:47,556 pid:9 /usr/lib/python3/dist-packages/samba/provision/__init__.py #2283: Setting up secrets.ldb
-lab-dc  | WARNING: Module [samba_secrets] not found - do you need to set LDB_MODULES_PATH?
-lab-dc  | Unable to load modules for /var/lib/samba/private/secrets.ldb: (null)
-lab-dc  | ERROR(ldb): uncaught exception - None
+lab-dc  | [*] LDB_MODULES_PATH=/usr/lib/x86_64-linux-gnu/samba/ldb (58 modules)
+lab-dc  | INFO 2026-12-07 11:22:19,713 pid:12 /usr/lib/python3/dist-packages/samba/provision/__init__.py #2113: Looking up IPv4 addresses
+lab-dc  | INFO 2026-12-07 11:22:19,713 pid:12 /usr/lib/python3/dist-packages/samba/provision/__init__.py #2130: Looking up IPv6 addresses
+lab-dc  | WARNING 2026-12-07 11:22:19,713 pid:12 /usr/lib/python3/dist-packages/samba/provision/__init__.py #2137: No IPv6 address will be assigned
+lab-dc  | INFO 2026-12-07 11:22:19,832 pid:12 /usr/lib/python3/dist-packages/samba/provision/__init__.py #2279: Setting up share.ldb
+lab-dc  | INFO 2026-12-07 11:22:19,842 pid:12 /usr/lib/python3/dist-packages/samba/provision/__init__.py #2283: Setting up secrets.ldb
+lab-dc  | INFO 2026-12-07 11:22:19,847 pid:12 /usr/lib/python3/dist-packages/samba/provision/__init__.py #2288: Setting up the registry
+lab-dc  | INFO 2026-12-07 11:22:19,875 pid:12 /usr/lib/python3/dist-packages/samba/provision/__init__.py #2291: Setting up the privileges database
+lab-dc  | INFO 2026-12-07 11:22:19,883 pid:12 /usr/lib/python3/dist-packages/samba/provision/__init__.py #2294: Setting up idmap db
+lab-dc  | INFO 2026-12-07 11:22:19,888 pid:12 /usr/lib/python3/dist-packages/samba/provision/__init__.py #2301: Setting up SAM db
+lab-dc  | INFO 2026-12-07 11:22:19,890 pid:12 /usr/lib/python3/dist-packages/samba/provision/__init__.py #881: Setting up sam.ldb partitions and settings
+lab-dc  | INFO 2026-12-07 11:22:19,890 pid:12 /usr/lib/python3/dist-packages/samba/provision/__init__.py #893: Setting up sam.ldb rootDSE
+lab-dc  | INFO 2026-12-07 11:22:19,891 pid:12 /usr/lib/python3/dist-packages/samba/provision/__init__.py #1306: Pre-loading the Samba 4 and AD schema
+lab-dc  | Unable to determine the DomainSID, can not enforce uniqueness constraint on local domainSIDs
+lab-dc  | 
+lab-dc  | INFO 2026-12-07 11:22:19,914 pid:12 /usr/lib/python3/dist-packages/samba/provision/__init__.py #1384: Adding DomainDN: DC=lab,DC=local
+lab-dc  | INFO 2026-12-07 11:22:19,918 pid:12 /usr/lib/python3/dist-packages/samba/provision/__init__.py #1416: Adding configuration container
+lab-dc  | INFO 2026-12-07 11:22:19,922 pid:12 /usr/lib/python3/dist-packages/samba/provision/__init__.py #1431: Setting up sam.ldb schema
+lab-dc  | INFO 2026-12-07 11:22:21,006 pid:12 /usr/lib/python3/dist-packages/samba/provision/__init__.py #1451: Setting up sam.ldb configuration data
+lab-dc  | INFO 2026-12-07 11:22:21,058 pid:12 /usr/lib/python3/dist-packages/samba/provision/__init__.py #1493: Setting up display specifiers
+lab-dc  | INFO 2026-12-07 11:22:21,777 pid:12 /usr/lib/python3/dist-packages/samba/provision/__init__.py #1501: Modifying display specifiers and extended rights
+lab-dc  | INFO 2026-12-07 11:22:21,790 pid:12 /usr/lib/python3/dist-packages/samba/provision/__init__.py #1508: Adding users container
+lab-dc  | INFO 2026-12-07 11:22:21,790 pid:12 /usr/lib/python3/dist-packages/samba/provision/__init__.py #1514: Modifying users container
+lab-dc  | INFO 2026-12-07 11:22:21,791 pid:12 /usr/lib/python3/dist-packages/samba/provision/__init__.py #1517: Adding computers container
+lab-dc  | INFO 2026-12-07 11:22:21,791 pid:12 /usr/lib/python3/dist-packages/samba/provision/__init__.py #1523: Modifying computers container
+lab-dc  | INFO 2026-12-07 11:22:21,792 pid:12 /usr/lib/python3/dist-packages/samba/provision/__init__.py #1527: Setting up sam.ldb data
+lab-dc  | INFO 2026-12-07 11:22:21,835 pid:12 /usr/lib/python3/dist-packages/samba/provision/__init__.py #1558: Setting up well known security principals
+lab-dc  | INFO 2026-12-07 11:22:21,852 pid:12 /usr/lib/python3/dist-packages/samba/provision/__init__.py #1572: Setting up sam.ldb users and groups
+lab-dc  | INFO 2026-12-07 11:22:21,952 pid:12 /usr/lib/python3/dist-packages/samba/provision/__init__.py #1580: Setting up self join
+lab-dc  | Repacking database from v1 to v2 format (first record CN=Frs-Computer-Reference-BL,CN=Schema,CN=Configuration,DC=lab,DC=local)
+lab-dc  | Repack: re-packed 10000 records so far
+lab-dc  | Repacking database from v1 to v2 format (first record CN=CDP,CN=Public Key Services,CN=Services,CN=Configuration,DC=lab,DC=local)
+lab-dc  | Repacking database from v1 to v2 format (first record CN=Cert Publishers,CN=Users,DC=lab,DC=local)
+lab-dc  | set_nt_acl_no_snum: fset_nt_acl returned NT_STATUS_ACCESS_DENIED.
+lab-dc  | ERROR(runtime): uncaught exception - (3221225506, '{Access Denied} A process has requested access to an object but has not been granted those access rights.')
 lab-dc  |   File "/usr/lib/python3/dist-packages/samba/netcmd/__init__.py", line 185, in _run
 lab-dc  |     return self.run(*args, **kwargs)
 lab-dc  |            ^^^^^^^^^^^^^^^^^^^^^^^^^
 lab-dc  |   File "/usr/lib/python3/dist-packages/samba/netcmd/domain.py", line 493, in run
 lab-dc  |     result = provision(self.logger,
 lab-dc  |              ^^^^^^^^^^^^^^^^^^^^^^
-lab-dc  |   File "/usr/lib/python3/dist-packages/samba/provision/__init__.py", line 2284, in provision
-lab-dc  |     secrets_ldb = setup_secretsdb(paths,
-lab-dc  |                   ^^^^^^^^^^^^^^^^^^^^^^
-lab-dc  |   File "/usr/lib/python3/dist-packages/samba/provision/__init__.py", line 1024, in setup_secretsdb
-lab-dc  |     secrets_ldb = Ldb(path, session_info=session_info, lp=lp)
-lab-dc  |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-lab-dc  |   File "/usr/lib/python3/dist-packages/samba/__init__.py", line 114, in __init__
-lab-dc  |     self.connect(url, flags, options)
+lab-dc  |   File "/usr/lib/python3/dist-packages/samba/provision/__init__.py", line 2330, in provision
+lab-dc  |     provision_fill(samdb, secrets_ldb, logger, names, paths,
+lab-dc  |   File "/usr/lib/python3/dist-packages/samba/provision/__init__.py", line 1970, in provision_fill
+lab-dc  |     setsysvolacl(samdb, paths.netlogon, paths.sysvol, paths.root_uid,
+lab-dc  |   File "/usr/lib/python3/dist-packages/samba/provision/__init__.py", line 1747, in setsysvolacl
+lab-dc  |     _setntacl(sysvol)
+lab-dc  |   File "/usr/lib/python3/dist-packages/samba/provision/__init__.py", line 1741, in _setntacl
+lab-dc  |     return setntacl(
+lab-dc  |            ^^^^^^^^^
+lab-dc  |   File "/usr/lib/python3/dist-packages/samba/ntacls.py", line 228, in setntacl
+lab-dc  |     smbd.set_nt_acl(
