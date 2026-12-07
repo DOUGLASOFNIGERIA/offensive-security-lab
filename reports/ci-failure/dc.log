@@ -1,53 +1,119 @@
 lab-dc  | [*] Provisioning new Samba AD forest: LAB.LOCAL (LAB)
 lab-dc  | [*] LDB_MODULES_PATH=/usr/lib/x86_64-linux-gnu/samba/ldb (58 modules)
-lab-dc  | INFO 2026-12-07 11:22:19,713 pid:12 /usr/lib/python3/dist-packages/samba/provision/__init__.py #2113: Looking up IPv4 addresses
-lab-dc  | INFO 2026-12-07 11:22:19,713 pid:12 /usr/lib/python3/dist-packages/samba/provision/__init__.py #2130: Looking up IPv6 addresses
-lab-dc  | WARNING 2026-12-07 11:22:19,713 pid:12 /usr/lib/python3/dist-packages/samba/provision/__init__.py #2137: No IPv6 address will be assigned
-lab-dc  | INFO 2026-12-07 11:22:19,832 pid:12 /usr/lib/python3/dist-packages/samba/provision/__init__.py #2279: Setting up share.ldb
-lab-dc  | INFO 2026-12-07 11:22:19,842 pid:12 /usr/lib/python3/dist-packages/samba/provision/__init__.py #2283: Setting up secrets.ldb
-lab-dc  | INFO 2026-12-07 11:22:19,847 pid:12 /usr/lib/python3/dist-packages/samba/provision/__init__.py #2288: Setting up the registry
-lab-dc  | INFO 2026-12-07 11:22:19,875 pid:12 /usr/lib/python3/dist-packages/samba/provision/__init__.py #2291: Setting up the privileges database
-lab-dc  | INFO 2026-12-07 11:22:19,883 pid:12 /usr/lib/python3/dist-packages/samba/provision/__init__.py #2294: Setting up idmap db
-lab-dc  | INFO 2026-12-07 11:22:19,888 pid:12 /usr/lib/python3/dist-packages/samba/provision/__init__.py #2301: Setting up SAM db
-lab-dc  | INFO 2026-12-07 11:22:19,890 pid:12 /usr/lib/python3/dist-packages/samba/provision/__init__.py #881: Setting up sam.ldb partitions and settings
-lab-dc  | INFO 2026-12-07 11:22:19,890 pid:12 /usr/lib/python3/dist-packages/samba/provision/__init__.py #893: Setting up sam.ldb rootDSE
-lab-dc  | INFO 2026-12-07 11:22:19,891 pid:12 /usr/lib/python3/dist-packages/samba/provision/__init__.py #1306: Pre-loading the Samba 4 and AD schema
+lab-dc  | [*] security xattr probe: OK
+lab-dc  | INFO 2026-12-07 11:28:16,469 pid:13 /usr/lib/python3/dist-packages/samba/provision/__init__.py #2113: Looking up IPv4 addresses
+lab-dc  | INFO 2026-12-07 11:28:16,470 pid:13 /usr/lib/python3/dist-packages/samba/provision/__init__.py #2130: Looking up IPv6 addresses
+lab-dc  | WARNING 2026-12-07 11:28:16,470 pid:13 /usr/lib/python3/dist-packages/samba/provision/__init__.py #2137: No IPv6 address will be assigned
+lab-dc  | INFO 2026-12-07 11:28:16,582 pid:13 /usr/lib/python3/dist-packages/samba/provision/__init__.py #2279: Setting up share.ldb
+lab-dc  | INFO 2026-12-07 11:28:16,586 pid:13 /usr/lib/python3/dist-packages/samba/provision/__init__.py #2283: Setting up secrets.ldb
+lab-dc  | INFO 2026-12-07 11:28:16,591 pid:13 /usr/lib/python3/dist-packages/samba/provision/__init__.py #2288: Setting up the registry
+lab-dc  | INFO 2026-12-07 11:28:16,615 pid:13 /usr/lib/python3/dist-packages/samba/provision/__init__.py #2291: Setting up the privileges database
+lab-dc  | INFO 2026-12-07 11:28:16,622 pid:13 /usr/lib/python3/dist-packages/samba/provision/__init__.py #2294: Setting up idmap db
+lab-dc  | INFO 2026-12-07 11:28:16,627 pid:13 /usr/lib/python3/dist-packages/samba/provision/__init__.py #2301: Setting up SAM db
+lab-dc  | INFO 2026-12-07 11:28:16,629 pid:13 /usr/lib/python3/dist-packages/samba/provision/__init__.py #881: Setting up sam.ldb partitions and settings
+lab-dc  | INFO 2026-12-07 11:28:16,629 pid:13 /usr/lib/python3/dist-packages/samba/provision/__init__.py #893: Setting up sam.ldb rootDSE
+lab-dc  | INFO 2026-12-07 11:28:16,631 pid:13 /usr/lib/python3/dist-packages/samba/provision/__init__.py #1306: Pre-loading the Samba 4 and AD schema
 lab-dc  | Unable to determine the DomainSID, can not enforce uniqueness constraint on local domainSIDs
 lab-dc  | 
-lab-dc  | INFO 2026-12-07 11:22:19,914 pid:12 /usr/lib/python3/dist-packages/samba/provision/__init__.py #1384: Adding DomainDN: DC=lab,DC=local
-lab-dc  | INFO 2026-12-07 11:22:19,918 pid:12 /usr/lib/python3/dist-packages/samba/provision/__init__.py #1416: Adding configuration container
-lab-dc  | INFO 2026-12-07 11:22:19,922 pid:12 /usr/lib/python3/dist-packages/samba/provision/__init__.py #1431: Setting up sam.ldb schema
-lab-dc  | INFO 2026-12-07 11:22:21,006 pid:12 /usr/lib/python3/dist-packages/samba/provision/__init__.py #1451: Setting up sam.ldb configuration data
-lab-dc  | INFO 2026-12-07 11:22:21,058 pid:12 /usr/lib/python3/dist-packages/samba/provision/__init__.py #1493: Setting up display specifiers
-lab-dc  | INFO 2026-12-07 11:22:21,777 pid:12 /usr/lib/python3/dist-packages/samba/provision/__init__.py #1501: Modifying display specifiers and extended rights
-lab-dc  | INFO 2026-12-07 11:22:21,790 pid:12 /usr/lib/python3/dist-packages/samba/provision/__init__.py #1508: Adding users container
-lab-dc  | INFO 2026-12-07 11:22:21,790 pid:12 /usr/lib/python3/dist-packages/samba/provision/__init__.py #1514: Modifying users container
-lab-dc  | INFO 2026-12-07 11:22:21,791 pid:12 /usr/lib/python3/dist-packages/samba/provision/__init__.py #1517: Adding computers container
-lab-dc  | INFO 2026-12-07 11:22:21,791 pid:12 /usr/lib/python3/dist-packages/samba/provision/__init__.py #1523: Modifying computers container
-lab-dc  | INFO 2026-12-07 11:22:21,792 pid:12 /usr/lib/python3/dist-packages/samba/provision/__init__.py #1527: Setting up sam.ldb data
-lab-dc  | INFO 2026-12-07 11:22:21,835 pid:12 /usr/lib/python3/dist-packages/samba/provision/__init__.py #1558: Setting up well known security principals
-lab-dc  | INFO 2026-12-07 11:22:21,852 pid:12 /usr/lib/python3/dist-packages/samba/provision/__init__.py #1572: Setting up sam.ldb users and groups
-lab-dc  | INFO 2026-12-07 11:22:21,952 pid:12 /usr/lib/python3/dist-packages/samba/provision/__init__.py #1580: Setting up self join
-lab-dc  | Repacking database from v1 to v2 format (first record CN=Frs-Computer-Reference-BL,CN=Schema,CN=Configuration,DC=lab,DC=local)
+lab-dc  | INFO 2026-12-07 11:28:16,671 pid:13 /usr/lib/python3/dist-packages/samba/provision/__init__.py #1384: Adding DomainDN: DC=lab,DC=local
+lab-dc  | INFO 2026-12-07 11:28:16,675 pid:13 /usr/lib/python3/dist-packages/samba/provision/__init__.py #1416: Adding configuration container
+lab-dc  | INFO 2026-12-07 11:28:16,679 pid:13 /usr/lib/python3/dist-packages/samba/provision/__init__.py #1431: Setting up sam.ldb schema
+lab-dc  | INFO 2026-12-07 11:28:17,794 pid:13 /usr/lib/python3/dist-packages/samba/provision/__init__.py #1451: Setting up sam.ldb configuration data
+lab-dc  | INFO 2026-12-07 11:28:17,847 pid:13 /usr/lib/python3/dist-packages/samba/provision/__init__.py #1493: Setting up display specifiers
+lab-dc  | INFO 2026-12-07 11:28:18,584 pid:13 /usr/lib/python3/dist-packages/samba/provision/__init__.py #1501: Modifying display specifiers and extended rights
+lab-dc  | INFO 2026-12-07 11:28:18,601 pid:13 /usr/lib/python3/dist-packages/samba/provision/__init__.py #1508: Adding users container
+lab-dc  | INFO 2026-12-07 11:28:18,602 pid:13 /usr/lib/python3/dist-packages/samba/provision/__init__.py #1514: Modifying users container
+lab-dc  | INFO 2026-12-07 11:28:18,602 pid:13 /usr/lib/python3/dist-packages/samba/provision/__init__.py #1517: Adding computers container
+lab-dc  | INFO 2026-12-07 11:28:18,603 pid:13 /usr/lib/python3/dist-packages/samba/provision/__init__.py #1523: Modifying computers container
+lab-dc  | INFO 2026-12-07 11:28:18,603 pid:13 /usr/lib/python3/dist-packages/samba/provision/__init__.py #1527: Setting up sam.ldb data
+lab-dc  | INFO 2026-12-07 11:28:18,650 pid:13 /usr/lib/python3/dist-packages/samba/provision/__init__.py #1558: Setting up well known security principals
+lab-dc  | INFO 2026-12-07 11:28:18,668 pid:13 /usr/lib/python3/dist-packages/samba/provision/__init__.py #1572: Setting up sam.ldb users and groups
+lab-dc  | INFO 2026-12-07 11:28:18,758 pid:13 /usr/lib/python3/dist-packages/samba/provision/__init__.py #1580: Setting up self join
+lab-dc  | Repacking database from v1 to v2 format (first record CN=MSMQ-Privacy-Level,CN=Schema,CN=Configuration,DC=lab,DC=local)
 lab-dc  | Repack: re-packed 10000 records so far
-lab-dc  | Repacking database from v1 to v2 format (first record CN=CDP,CN=Public Key Services,CN=Services,CN=Configuration,DC=lab,DC=local)
-lab-dc  | Repacking database from v1 to v2 format (first record CN=Cert Publishers,CN=Users,DC=lab,DC=local)
-lab-dc  | set_nt_acl_no_snum: fset_nt_acl returned NT_STATUS_ACCESS_DENIED.
-lab-dc  | ERROR(runtime): uncaught exception - (3221225506, '{Access Denied} A process has requested access to an object but has not been granted those access rights.')
-lab-dc  |   File "/usr/lib/python3/dist-packages/samba/netcmd/__init__.py", line 185, in _run
-lab-dc  |     return self.run(*args, **kwargs)
-lab-dc  |            ^^^^^^^^^^^^^^^^^^^^^^^^^
-lab-dc  |   File "/usr/lib/python3/dist-packages/samba/netcmd/domain.py", line 493, in run
-lab-dc  |     result = provision(self.logger,
-lab-dc  |              ^^^^^^^^^^^^^^^^^^^^^^
-lab-dc  |   File "/usr/lib/python3/dist-packages/samba/provision/__init__.py", line 2330, in provision
-lab-dc  |     provision_fill(samdb, secrets_ldb, logger, names, paths,
-lab-dc  |   File "/usr/lib/python3/dist-packages/samba/provision/__init__.py", line 1970, in provision_fill
-lab-dc  |     setsysvolacl(samdb, paths.netlogon, paths.sysvol, paths.root_uid,
-lab-dc  |   File "/usr/lib/python3/dist-packages/samba/provision/__init__.py", line 1747, in setsysvolacl
-lab-dc  |     _setntacl(sysvol)
-lab-dc  |   File "/usr/lib/python3/dist-packages/samba/provision/__init__.py", line 1741, in _setntacl
-lab-dc  |     return setntacl(
-lab-dc  |            ^^^^^^^^^
-lab-dc  |   File "/usr/lib/python3/dist-packages/samba/ntacls.py", line 228, in setntacl
-lab-dc  |     smbd.set_nt_acl(
+lab-dc  | Repacking database from v1 to v2 format (first record CN=siteLink-Display,CN=40C,CN=DisplaySpecifiers,CN=Configuration,DC=lab,DC=local)
+lab-dc  | Repacking database from v1 to v2 format (first record CN=6bcd568a-8314-11d6-977b-00c04f613221,CN=Operations,CN=DomainUpdates,CN=System,DC=lab,DC=local)
+lab-dc  | INFO 2026-12-07 11:28:19,347 pid:13 /usr/lib/python3/dist-packages/samba/provision/sambadns.py #1202: Adding DNS accounts
+lab-dc  | INFO 2026-12-07 11:28:19,490 pid:13 /usr/lib/python3/dist-packages/samba/provision/sambadns.py #1236: Creating CN=MicrosoftDNS,CN=System,DC=lab,DC=local
+lab-dc  | INFO 2026-12-07 11:28:19,496 pid:13 /usr/lib/python3/dist-packages/samba/provision/sambadns.py #1249: Creating DomainDnsZones and ForestDnsZones partitions
+lab-dc  | INFO 2026-12-07 11:28:19,513 pid:13 /usr/lib/python3/dist-packages/samba/provision/sambadns.py #1254: Populating DomainDnsZones and ForestDnsZones partitions
+lab-dc  | Repacking database from v1 to v2 format (first record DC=a.root-servers.net,DC=RootDNSServers,CN=MicrosoftDNS,DC=DomainDnsZones,DC=lab,DC=local)
+lab-dc  | Repacking database from v1 to v2 format (first record DC=_kerberos._tcp.Default-First-Site-Name._sites.dc,DC=_msdcs.lab.local,CN=MicrosoftDNS,DC=ForestDnsZones,DC=lab,DC=local)
+lab-dc  | INFO 2026-12-07 11:28:19,621 pid:13 /usr/lib/python3/dist-packages/samba/provision/__init__.py #2017: Setting up sam.ldb rootDSE marking as synchronized
+lab-dc  | INFO 2026-12-07 11:28:19,622 pid:13 /usr/lib/python3/dist-packages/samba/provision/__init__.py #2022: Fixing provision GUIDs
+lab-dc  | INFO 2026-12-07 11:28:20,033 pid:13 /usr/lib/python3/dist-packages/samba/provision/__init__.py #2353: A Kerberos configuration suitable for Samba AD has been generated at /var/lib/samba/private/krb5.conf
+lab-dc  | INFO 2026-12-07 11:28:20,033 pid:13 /usr/lib/python3/dist-packages/samba/provision/__init__.py #2355: Merge the contents of this file with your system krb5.conf or replace it with this one. Do not create a symlink!
+lab-dc  | INFO 2026-12-07 11:28:20,075 pid:13 /usr/lib/python3/dist-packages/samba/provision/__init__.py #2087: Setting up fake yp server settings
+lab-dc  | INFO 2026-12-07 11:28:20,101 pid:13 /usr/lib/python3/dist-packages/samba/provision/__init__.py #488: Once the above files are installed, your Samba AD server will be ready to use
+lab-dc  | INFO 2026-12-07 11:28:20,101 pid:13 /usr/lib/python3/dist-packages/samba/provision/__init__.py #493: Server Role:           active directory domain controller
+lab-dc  | INFO 2026-12-07 11:28:20,101 pid:13 /usr/lib/python3/dist-packages/samba/provision/__init__.py #494: Hostname:              DC01
+lab-dc  | INFO 2026-12-07 11:28:20,101 pid:13 /usr/lib/python3/dist-packages/samba/provision/__init__.py #495: NetBIOS Domain:        LAB
+lab-dc  | INFO 2026-12-07 11:28:20,101 pid:13 /usr/lib/python3/dist-packages/samba/provision/__init__.py #496: DNS Domain:            lab.local
+lab-dc  | INFO 2026-12-07 11:28:20,101 pid:13 /usr/lib/python3/dist-packages/samba/provision/__init__.py #497: DOMAIN SID:            S-1-5-21-1087543193-2726043449-4006954066
+lab-dc  | [*] Creating lab objects
+lab-dc  | $ samba-tool group add Helpdesk --description=Helpdesk technicians
+lab-dc  |   Added group Helpdesk
+lab-dc  | $ samba-tool group add SQL Admins --description=SQL administration
+lab-dc  |   Added group SQL Admins
+lab-dc  | $ samba-tool group add Backup Team --description=Backup operations
+lab-dc  |   Added group Backup Team
+lab-dc  | $ samba-tool user create alice.admin Adm1n!Pass2026 --description=Tier 0 administrator
+lab-dc  |   User 'alice.admin' added successfully
+lab-dc  | $ samba-tool group addmembers Domain Admins alice.admin
+lab-dc  |   Added members to group Domain Admins
+lab-dc  | $ samba-tool user create ceo Ceo!Pass2026 --description=Chief executive (Tier 0)
+lab-dc  |   User 'ceo' added successfully
+lab-dc  | $ samba-tool group addmembers Domain Admins ceo
+lab-dc  |   Added members to group Domain Admins
+lab-dc  | $ samba-tool user create bob.user Bob!Pass2026 --description=Standard user
+lab-dc  |   User 'bob.user' added successfully
+lab-dc  | $ samba-tool user create j.smith Spring2026! --description=Finance analyst (weak password)
+lab-dc  |   User 'j.smith' added successfully
+lab-dc  | $ samba-tool user create hd.support Support2026! --description=Helpdesk technician
+lab-dc  |   User 'hd.support' added successfully
+lab-dc  | $ samba-tool group addmembers Helpdesk hd.support
+lab-dc  |   Added members to group Helpdesk
+lab-dc  | $ samba-tool user create svc_sql Summer2026! --description=SQL service account
+lab-dc  |   User 'svc_sql' added successfully
+lab-dc  | $ samba-tool group addmembers SQL Admins svc_sql
+lab-dc  |   Added members to group SQL Admins
+lab-dc  | $ samba-tool user create svc_backup Backup2026! --description=Backup service account
+lab-dc  |   User 'svc_backup' added successfully
+lab-dc  | $ samba-tool group addmembers Backup Team svc_backup
+lab-dc  |   Added members to group Backup Team
+lab-dc  | $ samba-tool user create asrep.svc Asrep!Pass2026 --description=Legacy service, pre-auth disabled
+lab-dc  |   User 'asrep.svc' added successfully
+lab-dc  | $ samba-tool spn add MSSQLSvc/sql01.lab.local:1433 svc_sql
+lab-dc  | $ samba-tool spn add CIFS/fs01.lab.local svc_backup
+lab-dc  | $ ldbmodify -H /var/lib/samba/private/sam.ldb
+lab-dc  |   Modified 1 records successfully
+lab-dc  | $ samba-tool domain passwordsettings set --account-lockout-threshold=5 --account-lockout-duration=15 --reset-account-lockout-after=15 --min-pwd-length=8 --complexity=on
+lab-dc  |   Password complexity activated!
+lab-dc  |   Minimum password length changed!
+lab-dc  |   Account lockout duration changed!
+lab-dc  |   Account lockout threshold changed!
+lab-dc  |   Duration to reset account lockout after changed!
+lab-dc  |   All changes applied successfully!
+lab-dc  | [*] Helpdesk SID: S-1-5-21-1087543193-2726043449-4006954066-1103
+lab-dc  | $ samba-tool dsacl set --objectdn=CN=ceo,CN=Users,DC=lab,DC=local --trusteedn=CN=Helpdesk,CN=Users,DC=lab,DC=local --sddl=(A;;GA;;;S-1-5-21-1087543193-2726043449-4006954066-1103)
+lab-dc  |   old descriptor for CN=ceo,CN=Users,DC=lab,DC=local:
+lab-dc  |   O:DAG:DAD:AI(A;;RPWPCRCCDCLCLORCWOWDSDDTSW;;;DA)(A;;RPWPCRCCDCLCLORCWOWDSDDTSW;;;SY)(A;;RPWPCRCCDCLCLORCWOWDSDDTSW;;;AO)(A;;RPLCLORC;;;PS)(OA;;CR;ab721a53-1e2f-11d0-9819-00aa0040529b;;PS)(OA;;CR;ab721a54-1e2f-11d0-9819-00aa0040529b;;PS)(OA;;CR;ab721a56-1e2f-11d0-9819-00aa0040529b;;PS)(OA;;RPWP;77b5b886-944a-11d1-aebd-0000f80367c1;;PS)(OA;;RPWP;e45795b2-9455-11d1-aebd-0000f80367c1;;PS)(OA;;RPWP;e45795b3-9455-11d1-aebd-0000f80367c1;;PS)(OA;;RP;037088f8-0ae1-11d2-b422-00a0c968f939;;RS)(OA;;RP;4c164200-20c0-11d0-a768-00aa006e0529;;RS)(OA;;RP;bc0ac240-79a9-11d0-9020-00c04fc2d4cf;;RS)(A;;RC;;;AU)(OA;;RP;59ba2f42-79a2-11d0-9020-00c04fc2d3cf;;AU)(OA;;RP;77b5b886-944a-11d1-aebd-0000f80367c1;;AU)(OA;;RP;e45795b3-9455-11d1-aebd-0000f80367c1;;AU)(OA;;RP;e48d0154-bcf8-11d1-8702-00c04fb96050;;AU)(OA;;CR;ab721a53-1e2f-11d0-9819-00aa0040529b;;WD)(OA;;RP;5f202010-79a5-11d0-9020-00c04fc2d4cf;;RS)(OA;;RPWP;bf967a7f-0de6-11d0-a285-00aa003049e2;;CA)(OA;;RP;46a9b11d-60ae-405a-b7e8-ff8a58d456d2;;S-1-5-32-560)(OA;;RPWP;6db69a1c-9422-11d1-aebd-0000f80367c1;;S-1-5-32-561)(OA;;RPWP;5805bc62-bdc9-4428-a5e2-856a0f4c185e;;S-1-5-32-561)(OA;CIIOID;RP;4c164200-20c0-11d0-a768-00aa006e0529;4828cc14-1437-45bc-9b07-ad6f015e5f28;RU)(OA;CIID;RP;4c164200-20c0-11d0-a768-00aa006e0529;bf967aba-0de6-11d0-a285-00aa003049e2;RU)(OA;CIIOID;RP;5f202010-79a5-11d0-9020-00c04fc2d4cf;4828cc14-1437-45bc-9b07-ad6f015e5f28;RU)(OA;CIID;RP;5f202010-79a5-11d0-9020-00c04fc2d4cf;bf967aba-0de6-11d0-a285-00aa003049e2;RU)(OA;CIIOID;RP;bc0ac240-79a9-11d0-9020-00c04fc2d4cf;4828cc14-1437-45bc-9b07-ad6f015e5f28;RU)(OA;CIID;RP;bc0ac240-79a9-11d0-9020-00c04fc2d4cf;bf967aba-0de6-11d0-a285-00aa003049e2;RU)(OA;CIIOID;RP;59ba2f42-79a2-11d0-9020-00c04fc2d3cf;4828cc14-1437-45bc-9b07-ad6f015e5f28;RU)(OA;CIID;RP;59ba2f42-79a2-11d0-9020-00c04fc2d3cf;bf967aba-0de6-11d0-a285-00aa003049e2;RU)(OA;CIIOID;RP;037088f8-0ae1-11d2-b422-00a0c968f939;4828cc14-1437-45bc-9b07-ad6f015e5f28;RU)(OA;CIID;RP;037088f8-0ae1-11d2-b422-00a0c968f939;bf967aba-0de6-11d0-a285-00aa003049e2;RU)(OA;CIIOID;RP;b7c69e6d-2cc7-11d2-854e-00a0c983f608;bf967a86-0de6-11d0-a285-00aa003049e2;ED)(OA;CIIOID;RP;b7c69e6d-2cc7-11d2-854e-00a0c983f608;bf967a9c-0de6-11d0-a285-00aa003049e2;ED)(OA;CIID;RP;b7c69e6d-2cc7-11d2-854e-00a0c983f608;bf967aba-0de6-11d0-a285-00aa003049e2;ED)(OA;CIIOID;RPLCLORC;;4828cc14-1437-45bc-9b07-ad6f015e5f28;RU)(OA;CIIOID;RPLCLORC;;bf967a9c-0de6-11d0-a285-00aa003049e2;RU)(OA;CIID;RPLCLORC;;bf967aba-0de6-11d0-a285-00aa003049e2;RU)(OA;CIID;RPWPCR;91e647de-d96f-4b70-9557-d63ff4f3ccd8;;PS)(A;CIID;RPWPCRCCDCLCLORCWOWDSDDTSW;;;EA)(A;CIID;LC;;;RU)(A;CIID;RPWPCRCCLCLORCWOWDSDSW;;;BA)S:AI(OU;CIIOIDSA;WP;f30e3bbe-9ff0-11d1-b603-0000f80367c1;bf967aa5-0de6-11d0-a285-00aa003049e2;WD)(OU;CIIOIDSA;WP;f30e3bbf-9ff0-11d1-b603-0000f80367c1;bf967aa5-0de6-11d0-a285-00aa003049e2;WD)
+lab-dc  |   new descriptor for CN=ceo,CN=Users,DC=lab,DC=local:
+lab-dc  |   O:DAG:DAD:AI(A;;RPWPCRCCDCLCLORCWOWDSDDTSW;;;S-1-5-21-1087543193-2726043449-4006954066-1103)(A;;RPWPCRCCDCLCLORCWOWDSDDTSW;;;DA)(A;;RPWPCRCCDCLCLORCWOWDSDDTSW;;;SY)(A;;RPWPCRCCDCLCLORCWOWDSDDTSW;;;AO)(A;;RPLCLORC;;;PS)(OA;;CR;ab721a53-1e2f-11d0-9819-00aa0040529b;;PS)(OA;;CR;ab721a54-1e2f-11d0-9819-00aa0040529b;;PS)(OA;;CR;ab721a56-1e2f-11d0-9819-00aa0040529b;;PS)(OA;;RPWP;77b5b886-944a-11d1-aebd-0000f80367c1;;PS)(OA;;RPWP;e45795b2-9455-11d1-aebd-0000f80367c1;;PS)(OA;;RPWP;e45795b3-9455-11d1-aebd-0000f80367c1;;PS)(OA;;RP;037088f8-0ae1-11d2-b422-00a0c968f939;;RS)(OA;;RP;4c164200-20c0-11d0-a768-00aa006e0529;;RS)(OA;;RP;bc0ac240-79a9-11d0-9020-00c04fc2d4cf;;RS)(A;;RC;;;AU)(OA;;RP;59ba2f42-79a2-11d0-9020-00c04fc2d3cf;;AU)(OA;;RP;77b5b886-944a-11d1-aebd-0000f80367c1;;AU)(OA;;RP;e45795b3-9455-11d1-aebd-0000f80367c1;;AU)(OA;;RP;e48d0154-bcf8-11d1-8702-00c04fb96050;;AU)(OA;;CR;ab721a53-1e2f-11d0-9819-00aa0040529b;;WD)(OA;;RP;5f202010-79a5-11d0-9020-00c04fc2d4cf;;RS)(OA;;RPWP;bf967a7f-0de6-11d0-a285-00aa003049e2;;CA)(OA;;RP;46a9b11d-60ae-405a-b7e8-ff8a58d456d2;;S-1-5-32-560)(OA;;RPWP;6db69a1c-9422-11d1-aebd-0000f80367c1;;S-1-5-32-561)(OA;;RPWP;5805bc62-bdc9-4428-a5e2-856a0f4c185e;;S-1-5-32-561)(OA;CIIOID;RP;4c164200-20c0-11d0-a768-00aa006e0529;4828cc14-1437-45bc-9b07-ad6f015e5f28;RU)(OA;CIID;RP;4c164200-20c0-11d0-a768-00aa006e0529;bf967aba-0de6-11d0-a285-00aa003049e2;RU)(OA;CIIOID;RP;5f202010-79a5-11d0-9020-00c04fc2d4cf;4828cc14-1437-45bc-9b07-ad6f015e5f28;RU)(OA;CIID;RP;5f202010-79a5-11d0-9020-00c04fc2d4cf;bf967aba-0de6-11d0-a285-00aa003049e2;RU)(OA;CIIOID;RP;bc0ac240-79a9-11d0-9020-00c04fc2d4cf;4828cc14-1437-45bc-9b07-ad6f015e5f28;RU)(OA;CIID;RP;bc0ac240-79a9-11d0-9020-00c04fc2d4cf;bf967aba-0de6-11d0-a285-00aa003049e2;RU)(OA;CIIOID;RP;59ba2f42-79a2-11d0-9020-00c04fc2d3cf;4828cc14-1437-45bc-9b07-ad6f015e5f28;RU)(OA;CIID;RP;59ba2f42-79a2-11d0-9020-00c04fc2d3cf;bf967aba-0de6-11d0-a285-00aa003049e2;RU)(OA;CIIOID;RP;037088f8-0ae1-11d2-b422-00a0c968f939;4828cc14-1437-45bc-9b07-ad6f015e5f28;RU)(OA;CIID;RP;037088f8-0ae1-11d2-b422-00a0c968f939;bf967aba-0de6-11d0-a285-00aa003049e2;RU)(OA;CIIOID;RP;b7c69e6d-2cc7-11d2-854e-00a0c983f608;bf967a86-0de6-11d0-a285-00aa003049e2;ED)(OA;CIIOID;RP;b7c69e6d-2cc7-11d2-854e-00a0c983f608;bf967a9c-0de6-11d0-a285-00aa003049e2;ED)(OA;CIID;RP;b7c69e6d-2cc7-11d2-854e-00a0c983f608;bf967aba-0de6-11d0-a285-00aa003049e2;ED)(OA;CIIOID;RPLCLORC;;4828cc14-1437-45bc-9b07-ad6f015e5f28;RU)(OA;CIIOID;RPLCLORC;;bf967a9c-0de6-11d0-a285-00aa003049e2;RU)(OA;CIID;RPLCLORC;;bf967aba-0de6-11d0-a285-00aa003049e2;RU)(OA;CIID;RPWPCR;91e647de-d96f-4b70-9557-d63ff4f3ccd8;;PS)(A;CIID;RPWPCRCCDCLCLORCWOWDSDDTSW;;;EA)(A;CIID;LC;;;RU)(A;CIID;RPWPCRCCLCLORCWOWDSDSW;;;BA)S:AI(OU;CIIOIDSA;WP;f30e3bbe-9ff0-11d1-b603-0000f80367c1;bf967aa5-0de6-11d0-a285-00aa003049e2;WD)(OU;CIIOIDSA;WP;f30e3bbf-9ff0-11d1-b603-0000f80367c1;bf967aa5-0de6-11d0-a285-00aa003049e2;WD)
+lab-dc  | LAB.LOCAL synthetic domain - deliberately vulnerable
+lab-dc  | 
+lab-dc  | user alice.admin  Tier 0 administrator                   groups=Domain Admins
+lab-dc  | user ceo          Chief executive (Tier 0)               groups=Domain Admins
+lab-dc  | user bob.user     Standard user                          groups=-
+lab-dc  | user j.smith      Finance analyst (weak password)        groups=-
+lab-dc  | user hd.support   Helpdesk technician                    groups=Helpdesk
+lab-dc  | user svc_sql      SQL service account                    groups=SQL Admins
+lab-dc  | user svc_backup   Backup service account                 groups=Backup Team
+lab-dc  | user asrep.svc    Legacy service, pre-auth disabled      groups=-
+lab-dc  | spn  svc_sql      MSSQLSvc/sql01.lab.local:1433
+lab-dc  | spn  svc_backup   CIFS/fs01.lab.local
+lab-dc  | acl  Helpdesk -> GenericAll -> ceo
+lab-dc  | kerb asrep.svc pre-authentication disabled
+lab-dc  | 
+lab-dc  | [+] Lab objects ready
+lab-dc  | [*] Starting samba (foreground)

@@ -1,14 +1,14 @@
 [
     {
-        "Id": "sha256:072bd1f3e006c8208bf5b34eba684581233d687955a5ba524fcedd347b74ce10",
+        "Id": "sha256:6b748e0f0dc619dba5c8e38080615c085d024b2e0b9aed60e993876defd86135",
         "RepoTags": [
             "offensive-security-lab/samba-ad:latest"
         ],
         "RepoDigests": [
-            "offensive-security-lab/samba-ad@sha256:072bd1f3e006c8208bf5b34eba684581233d687955a5ba524fcedd347b74ce10"
+            "offensive-security-lab/samba-ad@sha256:6b748e0f0dc619dba5c8e38080615c085d024b2e0b9aed60e993876defd86135"
         ],
         "Comment": "buildkit.dockerfile.v0",
-        "Created": "2026-12-07T11:22:11.450071262Z",
+        "Created": "2026-12-07T11:28:07.97923263Z",
         "Config": {
             "ExposedPorts": {
                 "135/tcp": {},
@@ -52,30 +52,30 @@
         },
         "Architecture": "amd64",
         "Os": "linux",
-        "Size": 89777718,
+        "Size": 89778215,
         "RootFS": {
             "Type": "layers",
             "Layers": [
                 "sha256:606229031e76a82c486df00d2565c45a89bb848a4df0fb315d9c4c47b3682530",
-                "sha256:ac9fbad0ce6c5594225097346012b8b3d6899940f12d1fa0972e680a7abab725",
-                "sha256:23dbd2272aa40b6c34fe19ad814d270470092f6ebbba0adc55ba5be9aa266512",
-                "sha256:88d731b7d2df2f70fd2fd512cb2f8267f69f9a43b374e4da729f132d778386cc",
-                "sha256:fcfc6e360d2f3a6facafec672e54f79959e9d6d9bf0918f0e4d5b5d978ae38bd"
+                "sha256:9151c641f80799fc99ea71242ffca361a19e8b7c58485808488362efd38026ca",
+                "sha256:7a416d7fab0868d0e66d2b3948f88b9a9e01b51a75c9cc7ea64bfd85ab12fa11",
+                "sha256:1a2bfcaf2f3c2779e3322c6ced0987c7d0ad836e2ffa487fb91673b2f96ab72c",
+                "sha256:62f890fcf53d36fee3ab25c9d9cc2a336c74ff109a9d0c8d3d4c0ce1bbb9c614"
             ]
         },
         "Metadata": {
-            "LastTagTime": "2026-12-07T11:22:17.117079826Z"
+            "LastTagTime": "2026-12-07T11:28:13.564185862Z"
         },
         "Descriptor": {
             "mediaType": "application/vnd.oci.image.index.v1+json",
-            "digest": "sha256:072bd1f3e006c8208bf5b34eba684581233d687955a5ba524fcedd347b74ce10",
+            "digest": "sha256:6b748e0f0dc619dba5c8e38080615c085d024b2e0b9aed60e993876defd86135",
             "size": 856
         },
         "Identity": {
             "Build": [
                 {
-                    "Ref": "ges6iwrwzfhhjfwxvv6ty7mwp",
-                    "CreatedAt": "2026-12-07T11:22:18.015052468Z"
+                    "Ref": "jf5cfincy25vjcoe4a6usg7tl",
+                    "CreatedAt": "2026-12-07T11:28:14.476210082Z"
                 }
             ]
         }
