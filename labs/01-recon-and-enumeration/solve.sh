@@ -77,9 +77,10 @@ fi
 {
   banner "1.4 Anonymous bind against the domain root"
   if have ldapsearch; then
-    ldapsearch -x -H "ldap://$DC_IP" -b "$BASE_DN" -s base "(objectClass=*)" 2>&1
+    ANON_OUT="$(ldapsearch -x -H "ldap://$DC_IP" -b "$BASE_DN" -s base "(objectClass=*)" 2>&1 || true)"
+    printf '%s\n' "$ANON_OUT"
     echo
-    if ldapsearch -x -H "ldap://$DC_IP" -b "$BASE_DN" -s base "(objectClass=*)" 2>/dev/null | grep -q "result: 0"; then
+    if printf '%s' "$ANON_OUT" | grep -q "result: 0"; then
       echo "[RESULT] anonymous read of the domain root is ALLOWED"
     else
       echo "[RESULT] anonymous read of the domain root is DENIED (expected hardening)"

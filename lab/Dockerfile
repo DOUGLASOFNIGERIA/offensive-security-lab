@@ -15,6 +15,7 @@ ENV DEBIAN_FRONTEND=noninteractive \
 RUN apt-get update && apt-get install -y --no-install-recommends \
         samba \
         samba-common-bin \
+        samba-ad-provision \
         ldb-tools \
         python3 \
         python3-samba \
