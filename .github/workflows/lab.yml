@@ -6,6 +6,10 @@ name: AD lab
 # The lab is real: Kerberos, LDAP, SMB and DNS are served by Samba, and every
 # artefact in labs/*/evidence/ is produced by the tools in this repository.
 # Nothing here touches a production system.
+#
+# Diagnostics: both long steps tee their output into reports/ci-failure/, and a
+# failure publishes that directory (plus the container logs) back to the branch
+# so a failed run can be debugged without access to the raw job log.
 
 on:
   push:
@@ -55,11 +59,18 @@ jobs:
 
       - name: Build and start the AD DC
         run: |
-          docker compose -f lab/docker-compose.yml up -d --build
-          bash lab/wait-for-dc.sh
-          # Kerberos needs the SPN host to resolve to the published DC.
-          echo "127.0.0.1 dc01.lab.local dc01" | sudo tee -a /etc/hosts
-          getent hosts dc01.lab.local
+          set -o pipefail
+          mkdir -p reports/ci-failure
+          {
+            docker version
+            docker compose version
+            docker compose -f lab/docker-compose.yml config
+            docker compose -f lab/docker-compose.yml up -d --build
+            bash lab/wait-for-dc.sh
+            # Kerberos needs the SPN host to resolve to the published DC.
+            echo "127.0.0.1 dc01.lab.local dc01" | sudo tee -a /etc/hosts
+            getent hosts dc01.lab.local
+          } 2>&1 | tee reports/ci-failure/build.log
 
       - name: Show the provisioned domain
         run: |
@@ -69,7 +80,30 @@ jobs:
             cat /var/lib/samba/lab-manifest.txt || true
 
       - name: Run every lab and build the report
-        run: bash labs/run-all.sh
+        run: |
+          set -o pipefail
+          bash labs/run-all.sh 2>&1 | tee -a reports/ci-failure/labs.log
+
+      - name: Validate the captured evidence
+        run: python -m pytest -q tests/test_evidence.py
+
+      - name: Publish failure logs
+        if: failure()
+        run: |
+          mkdir -p reports/ci-failure
+          docker compose -f lab/docker-compose.yml ps > reports/ci-failure/compose-ps.txt 2>&1 || true
+          docker compose -f lab/docker-compose.yml logs --no-color --tail=600 > reports/ci-failure/dc.log 2>&1 || true
+          docker image inspect offensive-security-lab/samba-ad:latest > reports/ci-failure/image.json 2>&1 || true
+          du -sh reports/ci-failure/* 2>/dev/null || true
+          git config user.name "lab-bot"
+          git config user.email "lab-bot@users.noreply.github.com"
+          git add -f reports/ci-failure
+          if git diff --cached --quiet; then
+            echo "nothing to publish"
+            exit 0
+          fi
+          git commit -m "ci: failure logs for run ${GITHUB_RUN_ID} [skip ci]"
+          git push origin HEAD:main || (git pull --rebase --autostash && git push origin HEAD:main)
 
       - name: Upload evidence
         if: always()
@@ -82,15 +116,14 @@ jobs:
           if-no-files-found: warn
           retention-days: 30
 
-      - name: DC logs on failure
-        if: failure()
-        run: docker compose -f lab/docker-compose.yml logs --tail=250
-
       - name: Commit evidence
         if: success()
         run: |
           git config user.name "lab-bot"
           git config user.email "lab-bot@users.noreply.github.com"
+          # A previous failed run may have committed diagnostics; drop them now
+          # that the pipeline is green.
+          git rm -r -q --ignore-unmatch reports/ci-failure || true
           git add -A labs reports README.md
           if git diff --cached --quiet; then
             echo "No evidence changes to commit"

@@ -93,12 +93,12 @@ echo
 echo "[*] valid spray hits:"
 cat "$SPRAY_HITS"
 
-if awk -F'\t' '$1=="j.smith"' "$SPRAY_HITS" | grep -q .; then
+if grep -q '^j\.smith' "$SPRAY_HITS" 2>/dev/null; then
   check_pass "Spray finds the finance analyst password" "j.smith:Spring2026! (1 attempt)"
 else
   check_fail "Spray finds the finance analyst password" "j.smith did not accept a sprayed password"
 fi
-if awk -F'\t' '$1=="hd.support"' "$SPRAY_HITS" | grep -q .; then
+if grep -q '^hd\.support' "$SPRAY_HITS" 2>/dev/null; then
   check_pass "Spray finds the helpdesk account password" "hd.support:Support2026! (1 attempt) - Tier-1 foothold"
 else
   check_fail "Spray finds the helpdesk account password" "hd.support did not accept a sprayed password"

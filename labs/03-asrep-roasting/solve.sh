@@ -74,7 +74,7 @@ fi
     --host "$DC_IP" --domain "$DOMAIN" --user asrep.svc --password 'Asrep!Pass2026' || true
 } 2>&1 | tee "$EVIDENCE/03-credential-validation.txt"
 
-if grep -q "valid" "$EVIDENCE/03-credential-validation.txt" 2>/dev/null; then
+if grep -q -- "-> valid" "$EVIDENCE/03-credential-validation.txt" 2>/dev/null; then
   check_pass "Roasted account authenticates" "asrep.svc:Asrep!Pass2026 accepted"
 fi
 
