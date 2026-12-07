@@ -1,0 +1,83 @@
+[
+    {
+        "Id": "sha256:ca053907542c5789f0769c8b698428152e987f799a982726e03a8301ba2f26cf",
+        "RepoTags": [
+            "offensive-security-lab/samba-ad:latest"
+        ],
+        "RepoDigests": [
+            "offensive-security-lab/samba-ad@sha256:ca053907542c5789f0769c8b698428152e987f799a982726e03a8301ba2f26cf"
+        ],
+        "Comment": "buildkit.dockerfile.v0",
+        "Created": "2026-12-07T11:11:45.028858708Z",
+        "Config": {
+            "ExposedPorts": {
+                "135/tcp": {},
+                "139/tcp": {},
+                "3268/tcp": {},
+                "3269/tcp": {},
+                "389/tcp": {},
+                "445/tcp": {},
+                "464/tcp": {},
+                "464/udp": {},
+                "53/tcp": {},
+                "53/udp": {},
+                "636/tcp": {},
+                "88/tcp": {},
+                "88/udp": {}
+            },
+            "Env": [
+                "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+                "DEBIAN_FRONTEND=noninteractive",
+                "REALM=LAB.LOCAL",
+                "DOMAIN=LAB",
+                "ADMIN_PASS=Passw0rd!2026"
+            ],
+            "Entrypoint": [
+                "/usr/local/bin/entrypoint.sh"
+            ],
+            "Labels": {
+                "com.docker.compose.project": "lab",
+                "com.docker.compose.service": "dc",
+                "com.docker.compose.version": "5.1.3"
+            },
+            "Healthcheck": {
+                "Test": [
+                    "CMD-SHELL",
+                    "ldbsearch -H /var/lib/samba/private/sam.ldb -b \"DC=lab,DC=local\"       \"(sAMAccountName=Administrator)\" sAMAccountName | grep -q Administrator"
+                ],
+                "Interval": 5000000000,
+                "Timeout": 5000000000,
+                "Retries": 60
+            }
+        },
+        "Architecture": "amd64",
+        "Os": "linux",
+        "Size": 83670552,
+        "RootFS": {
+            "Type": "layers",
+            "Layers": [
+                "sha256:606229031e76a82c486df00d2565c45a89bb848a4df0fb315d9c4c47b3682530",
+                "sha256:380017ac1639d175aa7a9960d3399e796bb369bdd850b07e7a26b1b158b6429a",
+                "sha256:0f8f775e3783f6b6ca77c3547113520895061d60ad163bcaa112178db300379a",
+                "sha256:5340c505c7e303a1c58f2893dd91a3ef51a7ca1ce235c1ee137a9056aa19f0ec",
+                "sha256:23398a590eb1bbaee6ca08814ce18735594b1b7e1a04a11dd9d6631ff1732262"
+            ]
+        },
+        "Metadata": {
+            "LastTagTime": "2026-12-07T11:11:48.89986887Z"
+        },
+        "Descriptor": {
+            "mediaType": "application/vnd.oci.image.index.v1+json",
+            "digest": "sha256:ca053907542c5789f0769c8b698428152e987f799a982726e03a8301ba2f26cf",
+            "size": 856
+        },
+        "Identity": {
+            "Build": [
+                {
+                    "Ref": "gut777esqzhdp3cpgwa0046jk",
+                    "CreatedAt": "2026-12-07T11:11:49.550628406Z"
+                }
+            ]
+        }
+    }
+]

@@ -1,0 +1,585 @@
+Client: Docker Engine - Community
+ Version:           29.4.2
+ API version:       1.54
+ Go version:        go1.26.2
+ Git commit:        055a478
+ Built:             Fri May  1 10:24:04 2026
+ OS/Arch:           linux/amd64
+ Context:           default
+
+Server: Docker Engine - Community
+ Engine:
+  Version:          29.4.2
+  API version:      1.54 (minimum version 1.40)
+  Go version:       go1.26.2
+  Git commit:       d329809
+  Built:            Fri May  1 10:24:04 2026
+  OS/Arch:          linux/amd64
+  Experimental:     false
+ containerd:
+  Version:          v2.4.2
+  GitCommit:        b7a25261e029d68978bbf290df0a62fc819b3c51
+ runc:
+  Version:          1.5.3
+  GitCommit:        v1.5.3-0-g46365c62
+ docker-init:
+  Version:          0.19.0
+  GitCommit:        de40ad0
+Docker Compose version v5.1.3
+name: lab
+services:
+  dc:
+    build:
+      context: /home/runner/work/offensive-security-lab/offensive-security-lab/lab
+      dockerfile: Dockerfile
+    container_name: lab-dc
+    domainname: lab.local
+    environment:
+      ADMIN_PASS: Passw0rd!2026
+      DOMAIN: LAB
+      REALM: LAB.LOCAL
+    hostname: dc01
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - ldbsearch -H /var/lib/samba/private/sam.ldb -b "DC=lab,DC=local" "(sAMAccountName=Administrator)" sAMAccountName | grep -q Administrator
+      timeout: 5s
+      interval: 5s
+      retries: 60
+      start_period: 10s
+    image: offensive-security-lab/samba-ad:latest
+    networks:
+      default: null
+    ports:
+      - mode: ingress
+        host_ip: 127.0.0.1
+        target: 53
+        published: "5353"
+        protocol: tcp
+      - mode: ingress
+        host_ip: 127.0.0.1
+        target: 53
+        published: "5353"
+        protocol: udp
+      - mode: ingress
+        host_ip: 127.0.0.1
+        target: 88
+        published: "88"
+        protocol: tcp
+      - mode: ingress
+        host_ip: 127.0.0.1
+        target: 88
+        published: "88"
+        protocol: udp
+      - mode: ingress
+        host_ip: 127.0.0.1
+        target: 135
+        published: "135"
+        protocol: tcp
+      - mode: ingress
+        host_ip: 127.0.0.1
+        target: 139
+        published: "139"
+        protocol: tcp
+      - mode: ingress
+        host_ip: 127.0.0.1
+        target: 389
+        published: "389"
+        protocol: tcp
+      - mode: ingress
+        host_ip: 127.0.0.1
+        target: 445
+        published: "445"
+        protocol: tcp
+      - mode: ingress
+        host_ip: 127.0.0.1
+        target: 464
+        published: "464"
+        protocol: tcp
+      - mode: ingress
+        host_ip: 127.0.0.1
+        target: 464
+        published: "464"
+        protocol: udp
+      - mode: ingress
+        host_ip: 127.0.0.1
+        target: 636
+        published: "636"
+        protocol: tcp
+      - mode: ingress
+        host_ip: 127.0.0.1
+        target: 3268
+        published: "3268"
+        protocol: tcp
+      - mode: ingress
+        host_ip: 127.0.0.1
+        target: 3269
+        published: "3269"
+        protocol: tcp
+    stop_grace_period: 20s
+networks:
+  default:
+    name: lab_default
+ Image offensive-security-lab/samba-ad:latest Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 594B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 1.28kB 0.0s done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/debian:bookworm-slim
+#3 ...
+
+#4 [auth] library/debian:pull token for registry-1.docker.io
+#4 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/debian:bookworm-slim
+#3 DONE 0.6s
+
+#5 [internal] load .dockerignore
+#5 transferring context: 2B done
+#5 DONE 0.0s
+
+#6 [internal] load build context
+#6 transferring context: 7.52kB done
+#6 DONE 0.0s
+
+#7 [1/5] FROM docker.io/library/debian:bookworm-slim@sha256:e67eeead736ff7bbe258ef088bff683635c561b1fcfefad0806c1df4ab49ce0e
+#7 resolve docker.io/library/debian:bookworm-slim@sha256:e67eeead736ff7bbe258ef088bff683635c561b1fcfefad0806c1df4ab49ce0e 0.0s done
+#7 sha256:b1dd3d113aab1041fd80cc61d9db7ffbc058f756bf46fc149a0d9aa8b85935f4 4.19MB / 28.25MB 0.2s
+#7 sha256:b1dd3d113aab1041fd80cc61d9db7ffbc058f756bf46fc149a0d9aa8b85935f4 28.25MB / 28.25MB 0.3s
+#7 sha256:b1dd3d113aab1041fd80cc61d9db7ffbc058f756bf46fc149a0d9aa8b85935f4 28.25MB / 28.25MB 0.3s done
+#7 extracting sha256:b1dd3d113aab1041fd80cc61d9db7ffbc058f756bf46fc149a0d9aa8b85935f4
+#7 extracting sha256:b1dd3d113aab1041fd80cc61d9db7ffbc058f756bf46fc149a0d9aa8b85935f4 0.5s done
+#7 DONE 0.8s
+
+#8 [2/5] RUN apt-get update && apt-get install -y --no-install-recommends         samba         samba-common-bin         ldb-tools         python3         python3-samba         procps         ca-certificates         tzdata     && rm -rf /var/lib/apt/lists/*
+#8 0.221 Get:1 http://deb.debian.org/debian bookworm InRelease [151 kB]
+#8 0.256 Get:2 http://deb.debian.org/debian bookworm-updates InRelease [55.4 kB]
+#8 0.269 Get:3 http://deb.debian.org/debian-security bookworm-security InRelease [34.8 kB]
+#8 0.296 Get:4 http://deb.debian.org/debian bookworm/main amd64 Packages [8790 kB]
+#8 0.377 Get:5 http://deb.debian.org/debian bookworm-updates/main amd64 Packages [6924 B]
+#8 0.377 Get:6 http://deb.debian.org/debian-security bookworm-security/main amd64 Packages [388 kB]
+#8 0.952 Fetched 9427 kB in 1s (12.4 MB/s)
+#8 0.952 Reading package lists...
+#8 1.211 Reading package lists...
+#8 1.461 Building dependency tree...
+#8 1.514 Reading state information...
+#8 1.580 tzdata is already the newest version (2026f-0+deb12u1).
+#8 1.580 tzdata set to manually installed.
+#8 1.580 The following additional packages will be installed:
+#8 1.580   libavahi-client3 libavahi-common-data libavahi-common3 libbsd0 libcups2
+#8 1.580   libdbus-1-3 libexpat1 libgssapi-krb5-2 libicu72 libjansson4 libk5crypto3
+#8 1.580   libkeyutils1 libkrb5-3 libkrb5support0 libldap-2.5-0 libldb2 liblmdb0
+#8 1.580   libncurses6 libncursesw6 libnsl2 libpopt0 libproc2-0 libpython3-stdlib
+#8 1.580   libpython3.11 libpython3.11-minimal libpython3.11-stdlib libreadline8
+#8 1.580   libsasl2-2 libsasl2-modules-db libsqlite3-0 libssl3 libtalloc2 libtdb1
+#8 1.580   libtevent0 libtirpc-common libtirpc3 libwbclient0 media-types netbase
+#8 1.580   openssl python3-dnspython python3-ldb python3-minimal python3-talloc
+#8 1.580   python3-tdb python3.11 python3.11-minimal readline-common samba-common
+#8 1.580   samba-libs sensible-utils tdb-tools ucf
+#8 1.581 Suggested packages:
+#8 1.581   cups-common krb5-doc krb5-user python3-doc python3-tk python3-venv
+#8 1.581   python3-sniffio python3-trio python3-aioquic python3.11-venv python3.11-doc
+#8 1.581   binutils binfmt-support readline-doc bind9 bind9utils ctdb ntp | chrony ufw
+#8 1.581   winbind heimdal-clients python3-markdown
+#8 1.581 Recommended packages:
+#8 1.581   dbus krb5-locales libldap-common libgpm2 libsasl2-modules psmisc
+#8 1.581   python3-cryptography python3-h2 python3-httpx python3-idna python3-requests
+#8 1.581   python3-requests-toolbelt python3-gpg attr logrotate python3-markdown
+#8 1.581   samba-dsdb-modules samba-vfs-modules samba-ad-provision
+#8 1.767 The following NEW packages will be installed:
+#8 1.767   ca-certificates ldb-tools libavahi-client3 libavahi-common-data
+#8 1.767   libavahi-common3 libbsd0 libcups2 libdbus-1-3 libexpat1 libgssapi-krb5-2
+#8 1.767   libicu72 libjansson4 libk5crypto3 libkeyutils1 libkrb5-3 libkrb5support0
+#8 1.767   libldap-2.5-0 libldb2 liblmdb0 libncurses6 libncursesw6 libnsl2 libpopt0
+#8 1.767   libproc2-0 libpython3-stdlib libpython3.11 libpython3.11-minimal
+#8 1.767   libpython3.11-stdlib libreadline8 libsasl2-2 libsasl2-modules-db
+#8 1.767   libsqlite3-0 libssl3 libtalloc2 libtdb1 libtevent0 libtirpc-common libtirpc3
+#8 1.767   libwbclient0 media-types netbase openssl procps python3 python3-dnspython
+#8 1.767   python3-ldb python3-minimal python3-samba python3-talloc python3-tdb
+#8 1.767   python3.11 python3.11-minimal readline-common samba samba-common
+#8 1.767   samba-common-bin samba-libs sensible-utils tdb-tools ucf
+#8 1.810 0 upgraded, 60 newly installed, 0 to remove and 6 not upgraded.
+#8 1.810 Need to get 35.9 MB of archives.
+#8 1.810 After this operation, 147 MB of additional disk space will be used.
+#8 1.810 Get:1 http://deb.debian.org/debian-security bookworm-security/main amd64 libssl3 amd64 3.0.22-1~deb12u2 [2040 kB]
+#8 1.900 Get:2 http://deb.debian.org/debian-security bookworm-security/main amd64 libpython3.11-minimal amd64 3.11.2-6+deb12u9 [821 kB]
+#8 1.903 Get:3 http://deb.debian.org/debian-security bookworm-security/main amd64 libexpat1 amd64 2.5.0-1+deb12u5 [108 kB]
+#8 1.904 Get:4 http://deb.debian.org/debian-security bookworm-security/main amd64 python3.11-minimal amd64 3.11.2-6+deb12u9 [2055 kB]
+#8 1.918 Get:5 http://deb.debian.org/debian bookworm/main amd64 python3-minimal amd64 3.11.2-1+b1 [26.3 kB]
+#8 1.919 Get:6 http://deb.debian.org/debian bookworm/main amd64 media-types all 10.0.0 [26.1 kB]
+#8 1.919 Get:7 http://deb.debian.org/debian bookworm/main amd64 libncursesw6 amd64 6.4-4 [134 kB]
+#8 1.920 Get:8 http://deb.debian.org/debian bookworm/main amd64 libkrb5support0 amd64 1.20.1-2+deb12u5 [33.2 kB]
+#8 1.920 Get:9 http://deb.debian.org/debian bookworm/main amd64 libk5crypto3 amd64 1.20.1-2+deb12u5 [79.7 kB]
+#8 1.920 Get:10 http://deb.debian.org/debian bookworm/main amd64 libkeyutils1 amd64 1.6.3-2 [8808 B]
+#8 1.920 Get:11 http://deb.debian.org/debian bookworm/main amd64 libkrb5-3 amd64 1.20.1-2+deb12u5 [332 kB]
+#8 1.928 Get:12 http://deb.debian.org/debian bookworm/main amd64 libgssapi-krb5-2 amd64 1.20.1-2+deb12u5 [135 kB]
+#8 1.929 Get:13 http://deb.debian.org/debian bookworm/main amd64 libtirpc-common all 1.3.3+ds-1 [14.0 kB]
+#8 1.942 Get:14 http://deb.debian.org/debian bookworm/main amd64 libtirpc3 amd64 1.3.3+ds-1 [85.2 kB]
+#8 1.943 Get:15 http://deb.debian.org/debian bookworm/main amd64 libnsl2 amd64 1.3.0-2 [39.5 kB]
+#8 1.943 Get:16 http://deb.debian.org/debian bookworm/main amd64 readline-common all 8.2-1.3 [69.0 kB]
+#8 1.944 Get:17 http://deb.debian.org/debian bookworm/main amd64 libreadline8 amd64 8.2-1.3 [166 kB]
+#8 1.945 Get:18 http://deb.debian.org/debian bookworm/main amd64 libsqlite3-0 amd64 3.40.1-2+deb12u2 [839 kB]
+#8 1.947 Get:19 http://deb.debian.org/debian-security bookworm-security/main amd64 libpython3.11-stdlib amd64 3.11.2-6+deb12u9 [1798 kB]
+#8 1.949 Get:20 http://deb.debian.org/debian-security bookworm-security/main amd64 python3.11 amd64 3.11.2-6+deb12u9 [575 kB]
+#8 1.950 Get:21 http://deb.debian.org/debian bookworm/main amd64 libpython3-stdlib amd64 3.11.2-1+b1 [9312 B]
+#8 1.956 Get:22 http://deb.debian.org/debian bookworm/main amd64 python3 amd64 3.11.2-1+b1 [26.3 kB]
+#8 1.957 Get:23 http://deb.debian.org/debian bookworm/main amd64 libproc2-0 amd64 2:4.0.2-3 [62.8 kB]
+#8 1.971 Get:24 http://deb.debian.org/debian bookworm/main amd64 procps amd64 2:4.0.2-3 [709 kB]
+#8 1.973 Get:25 http://deb.debian.org/debian bookworm/main amd64 netbase all 6.4 [12.8 kB]
+#8 1.973 Get:26 http://deb.debian.org/debian-security bookworm-security/main amd64 python3-dnspython all 2.3.0-1+deb12u1 [152 kB]
+#8 1.973 Get:27 http://deb.debian.org/debian-security bookworm-security/main amd64 libsasl2-modules-db amd64 2.1.28+dfsg-10+deb12u1 [20.5 kB]
+#8 1.974 Get:28 http://deb.debian.org/debian-security bookworm-security/main amd64 libsasl2-2 amd64 2.1.28+dfsg-10+deb12u1 [59.9 kB]
+#8 1.975 Get:29 http://deb.debian.org/debian bookworm/main amd64 libldap-2.5-0 amd64 2.5.13+dfsg-5 [183 kB]
+#8 1.975 Get:30 http://deb.debian.org/debian bookworm/main amd64 liblmdb0 amd64 0.9.24-1 [45.0 kB]
+#8 1.975 Get:31 http://deb.debian.org/debian bookworm/main amd64 libtalloc2 amd64 2.4.0-f2 [25.6 kB]
+#8 1.984 Get:32 http://deb.debian.org/debian bookworm/main amd64 libtdb1 amd64 1.4.8-2 [44.5 kB]
+#8 1.984 Get:33 http://deb.debian.org/debian bookworm/main amd64 libtevent0 amd64 0.14.1-1 [37.9 kB]
+#8 32.04 Get:34 http://deb.debian.org/debian bookworm/main amd64 libldb2 amd64 2:2.6.2+samba4.17.12+dfsg-0+deb12u4 [163 kB]
+#8 32.07 Get:35 http://deb.debian.org/debian-security bookworm-security/main amd64 libpython3.11 amd64 3.11.2-6+deb12u9 [1989 kB]
+#8 32.12 Get:36 http://deb.debian.org/debian bookworm/main amd64 python3-ldb amd64 2:2.6.2+samba4.17.12+dfsg-0+deb12u4 [61.5 kB]
+#8 32.14 Get:37 http://deb.debian.org/debian bookworm/main amd64 python3-tdb amd64 1.4.8-2 [16.5 kB]
+#8 32.15 Get:38 http://deb.debian.org/debian bookworm/main amd64 libavahi-common-data amd64 0.8-10+deb12u1 [107 kB]
+#8 32.16 Get:39 http://deb.debian.org/debian bookworm/main amd64 libavahi-common3 amd64 0.8-10+deb12u1 [42.1 kB]
+#8 32.17 Get:40 http://deb.debian.org/debian bookworm/main amd64 libdbus-1-3 amd64 1.14.10-1~deb12u1 [201 kB]
+#8 32.18 Get:41 http://deb.debian.org/debian bookworm/main amd64 libavahi-client3 amd64 0.8-10+deb12u1 [45.8 kB]
+#8 32.20 Get:42 http://deb.debian.org/debian bookworm/main amd64 libbsd0 amd64 0.11.7-2 [117 kB]
+#8 32.21 Get:43 http://deb.debian.org/debian bookworm/main amd64 libicu72 amd64 72.1-3+deb12u1 [9376 kB]
+#8 32.27 Get:44 http://deb.debian.org/debian bookworm/main amd64 libjansson4 amd64 2.14-2 [40.8 kB]
+#8 32.29 Get:45 http://deb.debian.org/debian bookworm/main amd64 libpopt0 amd64 1.19+dfsg-1 [43.3 kB]
+#8 32.30 Get:46 http://deb.debian.org/debian bookworm/main amd64 libwbclient0 amd64 2:4.17.12+dfsg-0+deb12u4 [54.7 kB]
+#8 32.31 Get:47 http://deb.debian.org/debian bookworm/main amd64 samba-libs amd64 2:4.17.12+dfsg-0+deb12u4 [5654 kB]
+#8 32.34 Get:48 http://deb.debian.org/debian bookworm/main amd64 python3-talloc amd64 2.4.0-f2 [14.5 kB]
+#8 32.35 Get:49 http://deb.debian.org/debian bookworm/main amd64 python3-samba amd64 2:4.17.12+dfsg-0+deb12u4 [2829 kB]
+#8 32.37 Get:50 http://deb.debian.org/debian bookworm/main amd64 sensible-utils all 0.0.17+nmu1 [19.0 kB]
+#8 32.38 Get:51 http://deb.debian.org/debian bookworm/main amd64 ucf all 3.0043+nmu1+deb12u1 [55.3 kB]
+#8 32.39 Get:52 http://deb.debian.org/debian bookworm/main amd64 samba-common all 2:4.17.12+dfsg-0+deb12u4 [88.7 kB]
+#8 32.40 Get:53 http://deb.debian.org/debian-security bookworm-security/main amd64 libcups2 amd64 2.4.2-3+deb12u11 [246 kB]
+#8 32.42 Get:54 http://deb.debian.org/debian bookworm/main amd64 libncurses6 amd64 6.4-4 [103 kB]
+#8 32.43 Get:55 http://deb.debian.org/debian bookworm/main amd64 samba-common-bin amd64 2:4.17.12+dfsg-0+deb12u4 [1180 kB]
+#8 32.44 Get:56 http://deb.debian.org/debian bookworm/main amd64 tdb-tools amd64 1.4.8-2 [26.6 kB]
+#8 32.46 Get:57 http://deb.debian.org/debian bookworm/main amd64 samba amd64 2:4.17.12+dfsg-0+deb12u4 [948 kB]
+#8 32.47 Get:58 http://deb.debian.org/debian-security bookworm-security/main amd64 openssl amd64 3.0.22-1~deb12u2 [1442 kB]
+#8 32.49 Get:59 http://deb.debian.org/debian-security bookworm-security/main amd64 ca-certificates all 20250419~deb12u2 [161 kB]
+#8 32.50 Get:60 http://deb.debian.org/debian bookworm/main amd64 ldb-tools amd64 2:2.6.2+samba4.17.12+dfsg-0+deb12u4 [57.2 kB]
+#8 32.56 debconf: delaying package configuration, since apt-utils is not installed
+#8 32.58 Fetched 35.9 MB in 31s (1167 kB/s)
+#8 32.59 Selecting previously unselected package libssl3:amd64.
+#8 32.59 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 6096 files and directories currently installed.)
+#8 32.59 Preparing to unpack .../libssl3_3.0.22-1~deb12u2_amd64.deb ...
+#8 32.59 Unpacking libssl3:amd64 (3.0.22-1~deb12u2) ...
+#8 32.68 Selecting previously unselected package libpython3.11-minimal:amd64.
+#8 32.69 Preparing to unpack .../libpython3.11-minimal_3.11.2-6+deb12u9_amd64.deb ...
+#8 32.69 Unpacking libpython3.11-minimal:amd64 (3.11.2-6+deb12u9) ...
+#8 32.74 Selecting previously unselected package libexpat1:amd64.
+#8 32.74 Preparing to unpack .../libexpat1_2.5.0-1+deb12u5_amd64.deb ...
+#8 32.74 Unpacking libexpat1:amd64 (2.5.0-1+deb12u5) ...
+#8 32.75 Selecting previously unselected package python3.11-minimal.
+#8 32.76 Preparing to unpack .../python3.11-minimal_3.11.2-6+deb12u9_amd64.deb ...
+#8 32.76 Unpacking python3.11-minimal (3.11.2-6+deb12u9) ...
+#8 32.87 Setting up libssl3:amd64 (3.0.22-1~deb12u2) ...
+#8 32.87 Setting up libpython3.11-minimal:amd64 (3.11.2-6+deb12u9) ...
+#8 32.87 Setting up libexpat1:amd64 (2.5.0-1+deb12u5) ...
+#8 32.87 Setting up python3.11-minimal (3.11.2-6+deb12u9) ...
+#8 33.21 Selecting previously unselected package python3-minimal.
+#8 33.21 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 6424 files and directories currently installed.)
+#8 33.22 Preparing to unpack .../00-python3-minimal_3.11.2-1+b1_amd64.deb ...
+#8 33.22 Unpacking python3-minimal (3.11.2-1+b1) ...
+#8 33.23 Selecting previously unselected package media-types.
+#8 33.23 Preparing to unpack .../01-media-types_10.0.0_all.deb ...
+#8 33.23 Unpacking media-types (10.0.0) ...
+#8 33.24 Selecting previously unselected package libncursesw6:amd64.
+#8 33.24 Preparing to unpack .../02-libncursesw6_6.4-4_amd64.deb ...
+#8 33.24 Unpacking libncursesw6:amd64 (6.4-4) ...
+#8 33.26 Selecting previously unselected package libkrb5support0:amd64.
+#8 33.26 Preparing to unpack .../03-libkrb5support0_1.20.1-2+deb12u5_amd64.deb ...
+#8 33.26 Unpacking libkrb5support0:amd64 (1.20.1-2+deb12u5) ...
+#8 33.27 Selecting previously unselected package libk5crypto3:amd64.
+#8 33.27 Preparing to unpack .../04-libk5crypto3_1.20.1-2+deb12u5_amd64.deb ...
+#8 33.27 Unpacking libk5crypto3:amd64 (1.20.1-2+deb12u5) ...
+#8 33.29 Selecting previously unselected package libkeyutils1:amd64.
+#8 33.29 Preparing to unpack .../05-libkeyutils1_1.6.3-2_amd64.deb ...
+#8 33.29 Unpacking libkeyutils1:amd64 (1.6.3-2) ...
+#8 33.30 Selecting previously unselected package libkrb5-3:amd64.
+#8 33.30 Preparing to unpack .../06-libkrb5-3_1.20.1-2+deb12u5_amd64.deb ...
+#8 33.30 Unpacking libkrb5-3:amd64 (1.20.1-2+deb12u5) ...
+#8 33.33 Selecting previously unselected package libgssapi-krb5-2:amd64.
+#8 33.33 Preparing to unpack .../07-libgssapi-krb5-2_1.20.1-2+deb12u5_amd64.deb ...
+#8 33.33 Unpacking libgssapi-krb5-2:amd64 (1.20.1-2+deb12u5) ...
+#8 33.34 Selecting previously unselected package libtirpc-common.
+#8 33.34 Preparing to unpack .../08-libtirpc-common_1.3.3+ds-1_all.deb ...
+#8 33.34 Unpacking libtirpc-common (1.3.3+ds-1) ...
+#8 33.35 Selecting previously unselected package libtirpc3:amd64.
+#8 33.36 Preparing to unpack .../09-libtirpc3_1.3.3+ds-1_amd64.deb ...
+#8 33.36 Unpacking libtirpc3:amd64 (1.3.3+ds-1) ...
+#8 33.37 Selecting previously unselected package libnsl2:amd64.
+#8 33.37 Preparing to unpack .../10-libnsl2_1.3.0-2_amd64.deb ...
+#8 33.37 Unpacking libnsl2:amd64 (1.3.0-2) ...
+#8 33.38 Selecting previously unselected package readline-common.
+#8 33.38 Preparing to unpack .../11-readline-common_8.2-1.3_all.deb ...
+#8 33.38 Unpacking readline-common (8.2-1.3) ...
+#8 33.40 Selecting previously unselected package libreadline8:amd64.
+#8 33.40 Preparing to unpack .../12-libreadline8_8.2-1.3_amd64.deb ...
+#8 33.40 Unpacking libreadline8:amd64 (8.2-1.3) ...
+#8 33.41 Selecting previously unselected package libsqlite3-0:amd64.
+#8 33.42 Preparing to unpack .../13-libsqlite3-0_3.40.1-2+deb12u2_amd64.deb ...
+#8 33.42 Unpacking libsqlite3-0:amd64 (3.40.1-2+deb12u2) ...
+#8 33.46 Selecting previously unselected package libpython3.11-stdlib:amd64.
+#8 33.46 Preparing to unpack .../14-libpython3.11-stdlib_3.11.2-6+deb12u9_amd64.deb ...
+#8 33.46 Unpacking libpython3.11-stdlib:amd64 (3.11.2-6+deb12u9) ...
+#8 33.56 Selecting previously unselected package python3.11.
+#8 33.56 Preparing to unpack .../15-python3.11_3.11.2-6+deb12u9_amd64.deb ...
+#8 33.56 Unpacking python3.11 (3.11.2-6+deb12u9) ...
+#8 33.58 Selecting previously unselected package libpython3-stdlib:amd64.
+#8 33.58 Preparing to unpack .../16-libpython3-stdlib_3.11.2-1+b1_amd64.deb ...
+#8 33.58 Unpacking libpython3-stdlib:amd64 (3.11.2-1+b1) ...
+#8 33.60 Setting up python3-minimal (3.11.2-1+b1) ...
+#8 33.68 Selecting previously unselected package python3.
+#8 33.68 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 6932 files and directories currently installed.)
+#8 33.68 Preparing to unpack .../00-python3_3.11.2-1+b1_amd64.deb ...
+#8 33.69 Unpacking python3 (3.11.2-1+b1) ...
+#8 33.70 Selecting previously unselected package libproc2-0:amd64.
+#8 33.70 Preparing to unpack .../01-libproc2-0_2%3a4.0.2-3_amd64.deb ...
+#8 33.70 Unpacking libproc2-0:amd64 (2:4.0.2-3) ...
+#8 33.71 Selecting previously unselected package procps.
+#8 33.72 Preparing to unpack .../02-procps_2%3a4.0.2-3_amd64.deb ...
+#8 33.72 Unpacking procps (2:4.0.2-3) ...
+#8 33.78 Selecting previously unselected package netbase.
+#8 33.78 Preparing to unpack .../03-netbase_6.4_all.deb ...
+#8 33.78 Unpacking netbase (6.4) ...
+#8 33.79 Selecting previously unselected package python3-dnspython.
+#8 33.79 Preparing to unpack .../04-python3-dnspython_2.3.0-1+deb12u1_all.deb ...
+#8 33.79 Unpacking python3-dnspython (2.3.0-1+deb12u1) ...
+#8 33.84 Selecting previously unselected package libsasl2-modules-db:amd64.
+#8 33.84 Preparing to unpack .../05-libsasl2-modules-db_2.1.28+dfsg-10+deb12u1_amd64.deb ...
+#8 33.85 Unpacking libsasl2-modules-db:amd64 (2.1.28+dfsg-10+deb12u1) ...
+#8 33.86 Selecting previously unselected package libsasl2-2:amd64.
+#8 33.86 Preparing to unpack .../06-libsasl2-2_2.1.28+dfsg-10+deb12u1_amd64.deb ...
+#8 33.86 Unpacking libsasl2-2:amd64 (2.1.28+dfsg-10+deb12u1) ...
+#8 33.87 Selecting previously unselected package libldap-2.5-0:amd64.
+#8 33.87 Preparing to unpack .../07-libldap-2.5-0_2.5.13+dfsg-5_amd64.deb ...
+#8 33.87 Unpacking libldap-2.5-0:amd64 (2.5.13+dfsg-5) ...
+#8 33.89 Selecting previously unselected package liblmdb0:amd64.
+#8 33.89 Preparing to unpack .../08-liblmdb0_0.9.24-1_amd64.deb ...
+#8 33.89 Unpacking liblmdb0:amd64 (0.9.24-1) ...
+#8 33.90 Selecting previously unselected package libtalloc2:amd64.
+#8 33.90 Preparing to unpack .../09-libtalloc2_2.4.0-f2_amd64.deb ...
+#8 33.90 Unpacking libtalloc2:amd64 (2.4.0-f2) ...
+#8 33.91 Selecting previously unselected package libtdb1:amd64.
+#8 33.92 Preparing to unpack .../10-libtdb1_1.4.8-2_amd64.deb ...
+#8 33.92 Unpacking libtdb1:amd64 (1.4.8-2) ...
+#8 33.93 Selecting previously unselected package libtevent0:amd64.
+#8 33.93 Preparing to unpack .../11-libtevent0_0.14.1-1_amd64.deb ...
+#8 33.93 Unpacking libtevent0:amd64 (0.14.1-1) ...
+#8 33.94 Selecting previously unselected package libldb2:amd64.
+#8 33.94 Preparing to unpack .../12-libldb2_2%3a2.6.2+samba4.17.12+dfsg-0+deb12u4_amd64.deb ...
+#8 33.94 Unpacking libldb2:amd64 (2:2.6.2+samba4.17.12+dfsg-0+deb12u4) ...
+#8 33.96 Selecting previously unselected package libpython3.11:amd64.
+#8 33.96 Preparing to unpack .../13-libpython3.11_3.11.2-6+deb12u9_amd64.deb ...
+#8 33.96 Unpacking libpython3.11:amd64 (3.11.2-6+deb12u9) ...
+#8 34.07 Selecting previously unselected package python3-ldb.
+#8 34.07 Preparing to unpack .../14-python3-ldb_2%3a2.6.2+samba4.17.12+dfsg-0+deb12u4_amd64.deb ...
+#8 34.07 Unpacking python3-ldb (2:2.6.2+samba4.17.12+dfsg-0+deb12u4) ...
+#8 34.08 Selecting previously unselected package python3-tdb.
+#8 34.08 Preparing to unpack .../15-python3-tdb_1.4.8-2_amd64.deb ...
+#8 34.08 Unpacking python3-tdb (1.4.8-2) ...
+#8 34.09 Selecting previously unselected package libavahi-common-data:amd64.
+#8 34.09 Preparing to unpack .../16-libavahi-common-data_0.8-10+deb12u1_amd64.deb ...
+#8 34.09 Unpacking libavahi-common-data:amd64 (0.8-10+deb12u1) ...
+#8 34.11 Selecting previously unselected package libavahi-common3:amd64.
+#8 34.11 Preparing to unpack .../17-libavahi-common3_0.8-10+deb12u1_amd64.deb ...
+#8 34.11 Unpacking libavahi-common3:amd64 (0.8-10+deb12u1) ...
+#8 34.12 Selecting previously unselected package libdbus-1-3:amd64.
+#8 34.12 Preparing to unpack .../18-libdbus-1-3_1.14.10-1~deb12u1_amd64.deb ...
+#8 34.12 Unpacking libdbus-1-3:amd64 (1.14.10-1~deb12u1) ...
+#8 34.14 Selecting previously unselected package libavahi-client3:amd64.
+#8 34.14 Preparing to unpack .../19-libavahi-client3_0.8-10+deb12u1_amd64.deb ...
+#8 34.14 Unpacking libavahi-client3:amd64 (0.8-10+deb12u1) ...
+#8 34.16 Selecting previously unselected package libbsd0:amd64.
+#8 34.16 Preparing to unpack .../20-libbsd0_0.11.7-2_amd64.deb ...
+#8 34.16 Unpacking libbsd0:amd64 (0.11.7-2) ...
+#8 34.17 Selecting previously unselected package libicu72:amd64.
+#8 34.17 Preparing to unpack .../21-libicu72_72.1-3+deb12u1_amd64.deb ...
+#8 34.17 Unpacking libicu72:amd64 (72.1-3+deb12u1) ...
+#8 34.68 Selecting previously unselected package libjansson4:amd64.
+#8 34.68 Preparing to unpack .../22-libjansson4_2.14-2_amd64.deb ...
+#8 34.69 Unpacking libjansson4:amd64 (2.14-2) ...
+#8 34.76 Selecting previously unselected package libpopt0:amd64.
+#8 34.76 Preparing to unpack .../23-libpopt0_1.19+dfsg-1_amd64.deb ...
+#8 34.77 Unpacking libpopt0:amd64 (1.19+dfsg-1) ...
+#8 34.79 Selecting previously unselected package libwbclient0:amd64.
+#8 34.79 Preparing to unpack .../24-libwbclient0_2%3a4.17.12+dfsg-0+deb12u4_amd64.deb ...
+#8 34.79 Unpacking libwbclient0:amd64 (2:4.17.12+dfsg-0+deb12u4) ...
+#8 34.82 Selecting previously unselected package samba-libs:amd64.
+#8 34.82 Preparing to unpack .../25-samba-libs_2%3a4.17.12+dfsg-0+deb12u4_amd64.deb ...
+#8 34.83 Unpacking samba-libs:amd64 (2:4.17.12+dfsg-0+deb12u4) ...
+#8 35.10 Selecting previously unselected package python3-talloc:amd64.
+#8 35.10 Preparing to unpack .../26-python3-talloc_2.4.0-f2_amd64.deb ...
+#8 35.10 Unpacking python3-talloc:amd64 (2.4.0-f2) ...
+#8 35.11 Selecting previously unselected package python3-samba.
+#8 35.11 Preparing to unpack .../27-python3-samba_2%3a4.17.12+dfsg-0+deb12u4_amd64.deb ...
+#8 35.11 Unpacking python3-samba (2:4.17.12+dfsg-0+deb12u4) ...
+#8 35.28 Selecting previously unselected package sensible-utils.
+#8 35.28 Preparing to unpack .../28-sensible-utils_0.0.17+nmu1_all.deb ...
+#8 35.28 Unpacking sensible-utils (0.0.17+nmu1) ...
+#8 35.29 Selecting previously unselected package ucf.
+#8 35.29 Preparing to unpack .../29-ucf_3.0043+nmu1+deb12u1_all.deb ...
+#8 35.29 Moving old data out of the way
+#8 35.29 Unpacking ucf (3.0043+nmu1+deb12u1) ...
+#8 35.31 Selecting previously unselected package samba-common.
+#8 35.31 Preparing to unpack .../30-samba-common_2%3a4.17.12+dfsg-0+deb12u4_all.deb ...
+#8 35.31 Unpacking samba-common (2:4.17.12+dfsg-0+deb12u4) ...
+#8 35.32 Selecting previously unselected package libcups2:amd64.
+#8 35.32 Preparing to unpack .../31-libcups2_2.4.2-3+deb12u11_amd64.deb ...
+#8 35.32 Unpacking libcups2:amd64 (2.4.2-3+deb12u11) ...
+#8 35.34 Selecting previously unselected package libncurses6:amd64.
+#8 35.35 Preparing to unpack .../32-libncurses6_6.4-4_amd64.deb ...
+#8 35.35 Unpacking libncurses6:amd64 (6.4-4) ...
+#8 35.36 Selecting previously unselected package samba-common-bin.
+#8 35.36 Preparing to unpack .../33-samba-common-bin_2%3a4.17.12+dfsg-0+deb12u4_amd64.deb ...
+#8 35.36 Unpacking samba-common-bin (2:4.17.12+dfsg-0+deb12u4) ...
+#8 35.42 Selecting previously unselected package tdb-tools.
+#8 35.43 Preparing to unpack .../34-tdb-tools_1.4.8-2_amd64.deb ...
+#8 35.43 Unpacking tdb-tools (1.4.8-2) ...
+#8 35.44 Selecting previously unselected package samba.
+#8 35.44 Preparing to unpack .../35-samba_2%3a4.17.12+dfsg-0+deb12u4_amd64.deb ...
+#8 35.45 Unpacking samba (2:4.17.12+dfsg-0+deb12u4) ...
+#8 35.51 Selecting previously unselected package openssl.
+#8 35.51 Preparing to unpack .../36-openssl_3.0.22-1~deb12u2_amd64.deb ...
+#8 35.51 Unpacking openssl (3.0.22-1~deb12u2) ...
+#8 35.58 Selecting previously unselected package ca-certificates.
+#8 35.58 Preparing to unpack .../37-ca-certificates_20250419~deb12u2_all.deb ...
+#8 35.58 Unpacking ca-certificates (20250419~deb12u2) ...
+#8 35.61 Selecting previously unselected package ldb-tools.
+#8 35.61 Preparing to unpack .../38-ldb-tools_2%3a2.6.2+samba4.17.12+dfsg-0+deb12u4_amd64.deb ...
+#8 35.61 Unpacking ldb-tools (2:2.6.2+samba4.17.12+dfsg-0+deb12u4) ...
+#8 35.64 Setting up media-types (10.0.0) ...
+#8 35.64 Setting up liblmdb0:amd64 (0.9.24-1) ...
+#8 35.65 Setting up libkeyutils1:amd64 (1.6.3-2) ...
+#8 35.65 Setting up libicu72:amd64 (72.1-3+deb12u1) ...
+#8 35.65 Setting up libtdb1:amd64 (1.4.8-2) ...
+#8 35.65 Setting up libtirpc-common (1.3.3+ds-1) ...
+#8 35.65 Setting up libsqlite3-0:amd64 (3.40.1-2+deb12u2) ...
+#8 35.65 Setting up libjansson4:amd64 (2.14-2) ...
+#8 35.66 Setting up libkrb5support0:amd64 (1.20.1-2+deb12u5) ...
+#8 35.66 Setting up libsasl2-modules-db:amd64 (2.1.28+dfsg-10+deb12u1) ...
+#8 35.66 Setting up libtalloc2:amd64 (2.4.0-f2) ...
+#8 35.66 Setting up libtevent0:amd64 (0.14.1-1) ...
+#8 35.66 Setting up libavahi-common-data:amd64 (0.8-10+deb12u1) ...
+#8 35.66 Setting up libncurses6:amd64 (6.4-4) ...
+#8 35.67 Setting up tdb-tools (1.4.8-2) ...
+#8 35.67 update-alternatives: using /usr/bin/tdbbackup.tdbtools to provide /usr/bin/tdbbackup (tdbbackup) in auto mode
+#8 35.67 update-alternatives: warning: skip creation of /usr/share/man/man8/tdbbackup.8.gz because associated file /usr/share/man/man8/tdbbackup.tdbtools.8.gz (of link group tdbbackup) doesn't exist
+#8 35.67 Setting up libdbus-1-3:amd64 (1.14.10-1~deb12u1) ...
+#8 35.67 Setting up libproc2-0:amd64 (2:4.0.2-3) ...
+#8 35.67 Setting up libncursesw6:amd64 (6.4-4) ...
+#8 35.67 Setting up libk5crypto3:amd64 (1.20.1-2+deb12u5) ...
+#8 35.68 Setting up libsasl2-2:amd64 (2.1.28+dfsg-10+deb12u1) ...
+#8 35.68 Setting up sensible-utils (0.0.17+nmu1) ...
+#8 35.68 Setting up procps (2:4.0.2-3) ...
+#8 35.69 Setting up netbase (6.4) ...
+#8 35.70 Setting up libkrb5-3:amd64 (1.20.1-2+deb12u5) ...
+#8 35.70 Setting up openssl (3.0.22-1~deb12u2) ...
+#8 35.70 Setting up libbsd0:amd64 (0.11.7-2) ...
+#8 35.70 Setting up readline-common (8.2-1.3) ...
+#8 35.71 Setting up libpopt0:amd64 (1.19+dfsg-1) ...
+#8 35.71 Setting up libreadline8:amd64 (8.2-1.3) ...
+#8 35.71 Setting up libavahi-common3:amd64 (0.8-10+deb12u1) ...
+#8 35.71 Setting up libwbclient0:amd64 (2:4.17.12+dfsg-0+deb12u4) ...
+#8 35.71 Setting up libldap-2.5-0:amd64 (2.5.13+dfsg-5) ...
+#8 35.71 Setting up ca-certificates (20250419~deb12u2) ...
+#8 36.01 Updating certificates in /etc/ssl/certs...
+#8 36.40 148 added, 0 removed; done.
+#8 36.40 Setting up libgssapi-krb5-2:amd64 (1.20.1-2+deb12u5) ...
+#8 36.41 Setting up ucf (3.0043+nmu1+deb12u1) ...
+#8 36.45 Setting up libldb2:amd64 (2:2.6.2+samba4.17.12+dfsg-0+deb12u4) ...
+#8 36.45 Setting up libavahi-client3:amd64 (0.8-10+deb12u1) ...
+#8 36.45 Setting up libtirpc3:amd64 (1.3.3+ds-1) ...
+#8 36.45 Setting up ldb-tools (2:2.6.2+samba4.17.12+dfsg-0+deb12u4) ...
+#8 36.45 Setting up samba-libs:amd64 (2:4.17.12+dfsg-0+deb12u4) ...
+#8 36.46 Setting up samba-common (2:4.17.12+dfsg-0+deb12u4) ...
+#8 36.52 
+#8 36.52 Creating config file /etc/samba/smb.conf with new version
+#8 36.54 Setting up libcups2:amd64 (2.4.2-3+deb12u11) ...
+#8 36.54 Setting up libnsl2:amd64 (1.3.0-2) ...
+#8 36.54 Setting up libpython3.11-stdlib:amd64 (3.11.2-6+deb12u9) ...
+#8 36.55 Setting up libpython3-stdlib:amd64 (3.11.2-1+b1) ...
+#8 36.55 Setting up python3.11 (3.11.2-6+deb12u9) ...
+#8 36.91 Setting up libpython3.11:amd64 (3.11.2-6+deb12u9) ...
+#8 36.91 Setting up python3 (3.11.2-1+b1) ...
+#8 36.96 Setting up python3-tdb (1.4.8-2) ...
+#8 37.01 Setting up python3-ldb (2:2.6.2+samba4.17.12+dfsg-0+deb12u4) ...
+#8 37.07 Setting up python3-dnspython (2.3.0-1+deb12u1) ...
+#8 37.21 Setting up python3-talloc:amd64 (2.4.0-f2) ...
+#8 37.21 Setting up python3-samba (2:4.17.12+dfsg-0+deb12u4) ...
+#8 37.67 Setting up samba-common-bin (2:4.17.12+dfsg-0+deb12u4) ...
+#8 37.67 Setting up samba (2:4.17.12+dfsg-0+deb12u4) ...
+#8 37.70 invoke-rc.d: could not determine current runlevel
+#8 37.70 invoke-rc.d: policy-rc.d denied execution of start.
+#8 37.71 invoke-rc.d: could not determine current runlevel
+#8 37.71 invoke-rc.d: policy-rc.d denied execution of start.
+#8 37.72 invoke-rc.d: could not determine current runlevel
+#8 37.72 invoke-rc.d: policy-rc.d denied execution of start.
+#8 37.90 Processing triggers for libc-bin (2.36-9+deb12u14) ...
+#8 37.91 Processing triggers for ca-certificates (20250419~deb12u2) ...
+#8 37.91 Updating certificates in /etc/ssl/certs...
+#8 38.22 0 added, 0 removed; done.
+#8 38.22 Running hooks in /etc/ca-certificates/update.d...
+#8 38.22 done.
+#8 DONE 39.1s
+
+#9 [3/5] COPY entrypoint.sh /usr/local/bin/entrypoint.sh
+#9 DONE 0.0s
+
+#10 [4/5] COPY provision.py   /usr/local/bin/provision.py
+#10 DONE 0.0s
+
+#11 [5/5] RUN chmod 0755 /usr/local/bin/entrypoint.sh /usr/local/bin/provision.py
+#11 DONE 0.1s
+
+#12 exporting to image
+#12 exporting layers
+#12 exporting layers 3.8s done
+#12 exporting manifest sha256:0fa15275676e6818ab8ff3a8c052845063420681e2202da52fb16733b1a11ae9 done
+#12 exporting config sha256:d5466f4b2a88a4e37187b598920791a8abf8c66fbb40c0d29473eab7a12c7f9e done
+#12 exporting attestation manifest sha256:f4add017198ef7844363023b585f4ea6152decf05affbd4af0845121eff256cc done
+#12 exporting manifest list sha256:ca053907542c5789f0769c8b698428152e987f799a982726e03a8301ba2f26cf done
+#12 naming to docker.io/offensive-security-lab/samba-ad:latest done
+#12 unpacking to docker.io/offensive-security-lab/samba-ad:latest
+#12 unpacking to docker.io/offensive-security-lab/samba-ad:latest 0.6s done
+#12 DONE 4.5s
+
+#13 resolving provenance for metadata file
+#13 DONE 0.0s
+ Image offensive-security-lab/samba-ad:latest Built 
+ Network lab_default Creating 
+ Network lab_default Created 
+ Container lab-dc Creating 
+ Container lab-dc Created 
+ Container lab-dc Starting 
+ Container lab-dc Started 
+[*] Waiting for the lab DC on 127.0.0.1 (LDAP 389, Kerberos 88, SMB 445)
+[*] Ports are open - waiting for the LAB.LOCAL naming context
+[!] Samba is listening but the naming context is not ready
+lab-dc  | [*] Provisioning new Samba AD forest: LAB.LOCAL (LAB)
+lab-dc  | INFO 2026-12-07 11:11:51,511 pid:9 /usr/lib/python3/dist-packages/samba/provision/__init__.py #2113: Looking up IPv4 addresses
+lab-dc  | INFO 2026-12-07 11:11:51,512 pid:9 /usr/lib/python3/dist-packages/samba/provision/__init__.py #2130: Looking up IPv6 addresses
+lab-dc  | WARNING 2026-12-07 11:11:51,512 pid:9 /usr/lib/python3/dist-packages/samba/provision/__init__.py #2137: No IPv6 address will be assigned
+lab-dc  | ERROR(exception): uncaught exception - File [/usr/share/samba/setup/ad-schema/AD_DS_Attributes__Windows_Server_2012_R2.ldf] not found. Please install samba-ad-provision package
+lab-dc  |   File "/usr/lib/python3/dist-packages/samba/netcmd/__init__.py", line 185, in _run
+lab-dc  |     return self.run(*args, **kwargs)
+lab-dc  |            ^^^^^^^^^^^^^^^^^^^^^^^^^
+lab-dc  |   File "/usr/lib/python3/dist-packages/samba/netcmd/domain.py", line 493, in run
+lab-dc  |     result = provision(self.logger,
+lab-dc  |              ^^^^^^^^^^^^^^^^^^^^^^
+lab-dc  |   File "/usr/lib/python3/dist-packages/samba/provision/__init__.py", line 2267, in provision
+lab-dc  |     schema = Schema(domainsid, invocationid=invocationid,
+lab-dc  |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+lab-dc  |   File "/usr/lib/python3/dist-packages/samba/schema.py", line 110, in __init__
+lab-dc  |     setup_path('ad-schema/%s' % Schema.base_schemas[base_schema][0]),
+lab-dc  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+lab-dc  |   File "/usr/lib/python3/dist-packages/samba/provision/common.py", line 44, in setup_path
+lab-dc  |     raise Exception("File [%s] not found. Please install samba-ad-provision package" % path)

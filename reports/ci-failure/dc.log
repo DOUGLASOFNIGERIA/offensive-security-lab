@@ -1,0 +1,19 @@
+lab-dc  | [*] Provisioning new Samba AD forest: LAB.LOCAL (LAB)
+lab-dc  | INFO 2026-12-07 11:11:51,511 pid:9 /usr/lib/python3/dist-packages/samba/provision/__init__.py #2113: Looking up IPv4 addresses
+lab-dc  | INFO 2026-12-07 11:11:51,512 pid:9 /usr/lib/python3/dist-packages/samba/provision/__init__.py #2130: Looking up IPv6 addresses
+lab-dc  | WARNING 2026-12-07 11:11:51,512 pid:9 /usr/lib/python3/dist-packages/samba/provision/__init__.py #2137: No IPv6 address will be assigned
+lab-dc  | ERROR(exception): uncaught exception - File [/usr/share/samba/setup/ad-schema/AD_DS_Attributes__Windows_Server_2012_R2.ldf] not found. Please install samba-ad-provision package
+lab-dc  |   File "/usr/lib/python3/dist-packages/samba/netcmd/__init__.py", line 185, in _run
+lab-dc  |     return self.run(*args, **kwargs)
+lab-dc  |            ^^^^^^^^^^^^^^^^^^^^^^^^^
+lab-dc  |   File "/usr/lib/python3/dist-packages/samba/netcmd/domain.py", line 493, in run
+lab-dc  |     result = provision(self.logger,
+lab-dc  |              ^^^^^^^^^^^^^^^^^^^^^^
+lab-dc  |   File "/usr/lib/python3/dist-packages/samba/provision/__init__.py", line 2267, in provision
+lab-dc  |     schema = Schema(domainsid, invocationid=invocationid,
+lab-dc  |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+lab-dc  |   File "/usr/lib/python3/dist-packages/samba/schema.py", line 110, in __init__
+lab-dc  |     setup_path('ad-schema/%s' % Schema.base_schemas[base_schema][0]),
+lab-dc  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+lab-dc  |   File "/usr/lib/python3/dist-packages/samba/provision/common.py", line 44, in setup_path
+lab-dc  |     raise Exception("File [%s] not found. Please install samba-ad-provision package" % path)
