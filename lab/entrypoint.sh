@@ -16,18 +16,26 @@ if ! grep -qi 'dc01.lab.local' /etc/hosts; then
     printf '127.0.0.1\tdc01.lab.local dc01\n' >> /etc/hosts
 fi
 
+# Debian keeps the AD DC's LDB modules outside ldb's compiled-in search path,
+# so provisioning (and any later `samba-tool`) must be told where they live.
+# Exporting the variable in this shell is not enough: `docker compose exec`
+# starts a fresh process, so wrap samba-tool for the whole container lifetime.
+for dir in /usr/lib/*/samba/ldb /usr/lib/samba/ldb; do
+    if [ -d "${dir}" ]; then
+        export LDB_MODULES_PATH="${dir}"
+        echo "[*] LDB_MODULES_PATH=${dir} ($(ls -1 "${dir}" | wc -l) modules)"
+        cat > /usr/local/bin/samba-tool <<EOF
+#!/bin/sh
+export LDB_MODULES_PATH="\${LDB_MODULES_PATH:-${dir}}"
+exec /usr/bin/samba-tool "\$@"
+EOF
+        chmod 0755 /usr/local/bin/samba-tool
+        break
+    fi
+done
+
 if [ ! -f "${SAM_DB}" ]; then
     echo "[*] Provisioning new Samba AD forest: ${REALM} (${DOMAIN})"
-    # Debian keeps the AD DC's LDB modules outside ldb's compiled-in search
-    # path; point at them explicitly so provisioning can load samba_secrets,
-    # samba_dsdb and friends. The listing makes a missing module obvious.
-    for dir in /usr/lib/*/samba/ldb /usr/lib/samba/ldb; do
-        if [ -d "${dir}" ]; then
-            export LDB_MODULES_PATH="${dir}"
-            echo "[*] LDB_MODULES_PATH=${dir} ($(ls -1 "${dir}" | wc -l) modules)"
-            break
-        fi
-    done
     rm -f /etc/samba/smb.conf
 
     # Provisioning stores SYSVOL ACLs in the security.NTACL xattr; if the

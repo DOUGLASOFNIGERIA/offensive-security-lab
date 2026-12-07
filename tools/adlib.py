@@ -70,4 +70,28 @@ def attr(entry, name: str, default=""):
     value = entry[name].value
     if isinstance(value, (list, tuple)):
         return ",".join(str(v) for v in value)
+    if isinstance(value, (bytes, bytearray)):
+        # ldap3 hands binary attributes back as bytes. A SID is the one that
+        # matters for evidence, so render it in the canonical S-1-5-21 form
+        # (ticketer needs that string); anything else becomes hex.
+        if name.lower() == "objectsid":
+            return sid_to_str(value)
+        return bytes(value).hex()
     return value
+
+
+def sid_to_str(value) -> str:
+    """Render a binary SID as S-1-5-21-<authority>-<sub>-... ."""
+    if isinstance(value, str):
+        return value
+    data = bytes(value)
+    if len(data) < 8:
+        return data.hex()
+    revision = data[0]
+    count = data[1]
+    authority = int.from_bytes(data[2:8], "big")
+    sub_authorities = [
+        int.from_bytes(data[8 + 4 * i:12 + 4 * i], "little") for i in range(count)
+    ]
+    return "-".join(["S", str(revision), str(authority)] + [str(s) for s in sub_authorities])
+

@@ -1,5 +1,8 @@
 # Development / CI dependencies for running the lab and its tests.
 # The lab itself runs inside the samba-ad image; these are for the client side.
+# Impacket 0.12 imports pkg_resources, which no longer ships with a bare
+# CPython 3.12 install, so the console scripts need setuptools alongside it.
+setuptools>=68
 impacket==0.12.0
 ldap3>=2.9,<3
 pyyaml>=6,<7

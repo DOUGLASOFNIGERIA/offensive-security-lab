@@ -53,6 +53,15 @@ EOF
     echo "[!] LDAP is up but Kerberos (88) is closed - is the DC still starting?" >&2
     exit 1
   fi
+  # A published port accepts before Samba is listening, so confirm that LDAP
+  # actually answers before a solver starts producing evidence.
+  if "$PYTHON" -c 'import ldap3' >/dev/null 2>&1; then
+    if ! "$PYTHON" "$ROOT/lab/ready-probe.py" --host "$DC_IP" --timeout 180; then
+      echo "[!] ${DC_IP} accepts TCP but does not answer LDAP yet." >&2
+      echo "    Wait for the DC to start (make lab) and re-run." >&2
+      exit 1
+    fi
+  fi
 }
 
 dc_exec() { "${COMPOSE[@]}" exec -T dc "$@"; }
