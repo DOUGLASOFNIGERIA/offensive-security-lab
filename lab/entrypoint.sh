@@ -29,6 +29,23 @@ if [ ! -f "${SAM_DB}" ]; then
         fi
     done
     rm -f /etc/samba/smb.conf
+
+    # Provisioning stores SYSVOL ACLs in the security.NTACL xattr; if the
+    # filesystem or the capability set forbids that, say so up front instead of
+    # failing half way through the forest creation.
+    python3 - <<'PY'
+import os
+probe = "/var/lib/samba/.xattr-probe"
+open(probe, "w").close()
+try:
+    os.setxattr(probe, "security.NTACL", b"\x00")
+    print("[*] security xattr probe: OK")
+except OSError as exc:
+    print(f"[!] security xattr probe FAILED: {exc}")
+finally:
+    os.unlink(probe)
+PY
+
     samba-tool domain provision \
         --realm="${REALM}" \
         --domain="${DOMAIN}" \

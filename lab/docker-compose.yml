@@ -11,6 +11,13 @@ services:
       REALM: LAB.LOCAL
       DOMAIN: LAB
       ADMIN_PASS: "Passw0rd!2026"
+    # Provisioning writes Samba's security.NTACL xattr onto SYSVOL. That needs
+    # CAP_SYS_ADMIN, and it needs a filesystem that supports security xattrs -
+    # a named volume (ext4) rather than the overlay rootfs.
+    cap_add:
+      - SYS_ADMIN
+    volumes:
+      - samba-data:/var/lib/samba
     # Only DNS uses a non-standard host port (5353) so the lab never collides
     # with a resolver that is already listening on 127.0.0.1:53.
     ports:
@@ -36,3 +43,6 @@ services:
       retries: 60
       start_period: 10s
     stop_grace_period: 20s
+volumes:
+  # Disposable: `docker compose down -v` throws the whole domain away.
+  samba-data:
